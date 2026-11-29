@@ -43,6 +43,8 @@ class Result:
     notes: list[tuple[str, dict]] = field(default_factory=list)      # hints for the check list
     snap_depth: float = 0.0
     floor_screws: list[tuple[float, float]] = field(default_factory=list)
+    panels: dict = field(default_factory=dict)                       # name -> laser.PanelResult
+    bosses: list = field(default_factory=list)                       # add-on bosses (collisions)
 
     @property
     def outer(self) -> tuple[float, float, float]:
@@ -167,6 +169,18 @@ def clip_mount(pm: PlacedModule, clearance: float, strain: float) -> Part:
 
 # ---------------------------------------------------------------------- main build
 def build(p: Project) -> Result:
+    lid_panel_def = next((lp for lp in p.panels if lp.face == "lid"), None)
+    wall_panels = [lp for lp in p.panels if lp.face != "lid"]
+    if lid_panel_def is not None:
+        if p.enclosure.lid_type == LidType.SNAP:
+            raise BuildError("err_laser_lid_snap")
+        p = p.model_copy(deep=True)            # the lid becomes as thick as the sheet
+        p.enclosure.lid = lid_panel_def.thickness
+        p.enclosure.lid_height = 0.0
+    if wall_panels and p.enclosure.shape != ShapeType.RECT:
+        raise BuildError("err_laser_wall_rect")
+    if any(lp.face == "front" for lp in wall_panels) and p.enclosure.lid_type == LidType.SLIDE:
+        raise BuildError("err_laser_slide_front")
     e = p.enclosure
     if e.lid_type == LidType.SLIDE and e.shape != ShapeType.RECT:
         raise BuildError("err_slide_rect")
@@ -189,8 +203,9 @@ def build(p: Project) -> Result:
     base = extrude(outer2d, geo.z_split) - Pos(0, 0, geo.floor_top) * extrude(inner2d, geo.z_split)
     lid: Part | None = None
 
+    laser_lid = lid_panel_def is not None
     if e.lid_type == LidType.SLIDE:
-        base, lid = _slide(geo, e, base)
+        base, lid = _slide(geo, e, base, grip=not laser_lid)
     else:
         lid = Pos(0, 0, geo.z_split) * extrude(outer2d, geo.z_top - geo.z_split)
         if geo.lid_inner_z - geo.z_split > 0.05:
@@ -205,7 +220,7 @@ def build(p: Project) -> Result:
             lip += Pos(0, 0, geo.z_split) * (extrude(ol.sketch(0.05), ring_h)
                                              - extrude(ol.sketch(-clr - LIP_WIDTH), ring_h))
         if e.lid_type == LidType.SCREW:
-            base, lid, lip = _screw_columns(geo, e, base, lid, lip, res)
+            base, lid, lip = _screw_columns(geo, e, base, lid, lip, res, counterbore=not laser_lid)
         else:
             base, lip = _snap(geo, e, base, lip, lip_h, mat, res)
         lid += lip
@@ -262,6 +277,28 @@ def build(p: Project) -> Result:
         if where in ("lid", "both") and lid is not None:
             lid -= cut
 
+    # ------------------------------------------------------------------ laser panels in the walls
+    from . import laser
+    for lp in wall_panels:
+        pr, opening, ribs, keep = laser.wall_panel(p, geo, lp, clr)
+        base = base - opening + ribs
+        if lid is not None:
+            lid -= keep
+        res.panels[pr.name] = pr
+
+    # ------------------------------------------------------------------ add-on parts
+    from .addons import build_addons
+    ad = build_addons(p.addons, geo, max(1.2, mat["min_wall"]))
+    for a in ad.base_add:
+        base += a
+    for c in ad.base_cut:
+        base -= c
+    for c in ad.lid_cut:
+        if lid is not None:
+            lid -= c
+    res.bosses = ad.bosses
+    res.notes += ad.notes
+
     # ------------------------------------------------------------------ mounting accessories
     mo = p.mounting
     if mo.wall_tabs == Attach.INTEGRATED:
@@ -285,12 +322,15 @@ def build(p: Project) -> Result:
             res.parts[name] = acc.bracket(geo, res.floor_screws, mo.bracket_mount, mo.bracket_thread,
                                           e.insert_preset, e.dome_wall, kind, mo.tab_screw_d)
 
-    res.parts = {"Unterteil": base, "Deckel": lid, **res.parts}
+    res.parts = {"Unterteil": base, "Deckel": lid, **res.parts, **ad.parts}
+    if laser_lid:
+        pr = laser.lid_panel(res.parts.pop("Deckel"), geo, lid_panel_def)
+        res.panels[pr.name] = pr
     return res
 
 
 # ---------------------------------------------------------------------- lid variants
-def _screw_columns(geo: Geometry, e, base: Part, lid: Part, lip: Part, res: Result):
+def _screw_columns(geo: Geometry, e, base: Part, lid: Part, lip: Part, res: Result, counterbore: bool = True):
     ol = geo.outline
     r = geo.r_dome
     clr = e.clearance
@@ -313,7 +353,7 @@ def _screw_columns(geo: Geometry, e, base: Part, lid: Part, lip: Part, res: Resu
         lid -= Pos(px, py, geo.z_split - 1) * Cylinder(hole_d / 2, geo.z_top - geo.z_split + 2,
                                                        align=(Align.CENTER, Align.CENTER, Align.MIN))
         cb = (geo.z_top - geo.z_split) - 2.0 if tray else (geo.lid_t - 1.2 if geo.lid_t >= 3 else 0.0)
-        if cb > 0.3:
+        if cb > 0.3 and counterbore:
             lid -= Pos(px, py, geo.z_top - cb) * Cylinder(head_d / 2, cb + 1,
                                                          align=(Align.CENTER, Align.CENTER, Align.MIN))
     return base, lid, lip
@@ -367,7 +407,7 @@ def _circle(r):
     return Circle(r)
 
 
-def _slide(geo: Geometry, e, base: Part):
+def _slide(geo: Geometry, e, base: Part, grip: bool = True):
     """Sliding lid (rectangular only): ledge + top rim on back/left/right, open front."""
     ol = geo.outline
     clr = e.clearance
@@ -388,6 +428,6 @@ def _slide(geo: Geometry, e, base: Part):
     from .shapes import rounded_rect
     plate = Pos(ol.cx, (y0 + y1) / 2, geo.lid_inner_z) * extrude(rounded_rect(w, y1 - y0, max(ol.r_in - clr, 0)),
                                                                  geo.lid_t)
-    grip = Pos(ol.cx, y0 + 4.0, geo.lid_inner_z + geo.lid_t - 0.8) * Box(min(20.0, w - 6), 2.0, 1.0,
+    grip_cut = Pos(ol.cx, y0 + 4.0, geo.lid_inner_z + geo.lid_t - 0.8) * Box(min(20.0, w - 6), 2.0, 1.0,
                                                                           align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return base, plate - grip
+    return base, (plate - grip_cut) if grip else plate

@@ -78,10 +78,29 @@ def uno_round() -> Project:
     return p
 
 
+def laser_front() -> Project:
+    """Pi 4 with an acrylic front panel and lid (SVG for the laser cutter), feet and a handle."""
+    from .features import apply_template
+    from .model import Addon, LaserPanel
+
+    p = Project(
+        name="Beispiel Laser-Front",
+        enclosure=EnclosureSettings(auto_height=False, height=45),
+        modules=[PlacedModule(module=_m("Raspberry Pi 4B"), standoff=8)],
+        panels=[LaserPanel(face="front", thickness=3, material="Acryl"),
+                LaserPanel(face="lid", thickness=3, material="Acryl")],
+        addons=[Addon(kind="feet", d=10, h=3), Addon(kind="handle", length=80)],
+    )
+    p.cutouts = [apply_template(Cutout(face="front", x=-25, y=33), "LED 5 mm"),
+                 apply_template(Cutout(face="front", x=25, y=33), "Taster 6 mm")]
+    return p
+
+
 EXAMPLES = {
     "Beispiel Pi 4": simple_box,
     "Beispiel Pi 5 und Pico": pi5_pico_snap,
     "Beispiel ESP32 Sechseck": esp32_hexagon,
     "Beispiel Zero Hutschiene": zero_din_slide,
     "Beispiel Uno rund": uno_round,
+    "Beispiel Laser-Front": laser_front,
 }

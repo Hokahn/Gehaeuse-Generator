@@ -115,3 +115,5 @@ cutouts:
   body_depth: 0.0
   label: ''
 vents: []
+panels: []
+addons: []

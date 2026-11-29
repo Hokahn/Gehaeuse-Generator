@@ -170,6 +170,32 @@ class EnclosureSettings(BaseModel):
     insert_preset: str = "Generisch"
 
 
+class LaserPanel(BaseModel):
+    """A wall or the lid made from sheet material (acrylic, plywood) instead of printing it.
+
+    Walls (rectangular enclosures): the printed wall becomes a frame, the panel sits behind it
+    and is held by ribs inside and by the lid on top. Lid: the whole lid is a flat panel.
+    """
+
+    face: Literal["front", "back", "left", "right", "lid"] = "front"
+    thickness: float = 3.0
+    kerf: float = 0.15            # material burnt away by the laser (line width)
+    border: float = 3.0           # width of the printed frame around the panel opening
+    material: str = "Acryl"
+
+
+class Addon(BaseModel):
+    """Add-on parts: feet, rubber-foot recesses, magnets, tripod nut, handle."""
+
+    kind: Literal["feet", "foot_recess", "magnets", "tripod", "handle"] = "feet"
+    x: float = 0.0                # tripod / handle position (feet and magnets: automatic corners)
+    y: float = 0.0
+    d: float = 10.0               # diameter (feet, recess, magnet)
+    h: float = 3.0                # height / depth / magnet thickness
+    length: float = 80.0          # handle length
+    inset: float = 8.0            # corner distance for feet / magnets
+
+
 class Mounting(BaseModel):
     wall_tabs: Attach = Attach.NONE
     din_rail: Attach = Attach.NONE
@@ -186,6 +212,8 @@ class Project(BaseModel):
     modules: list[PlacedModule] = []
     cutouts: list[Cutout] = []
     vents: list[Vent] = []
+    panels: list[LaserPanel] = []
+    addons: list[Addon] = []
 
     def save(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
