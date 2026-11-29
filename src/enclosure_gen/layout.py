@@ -149,9 +149,13 @@ def compute_geometry(p: Project) -> Geometry:
     flat = [pm for pm in p.modules if pm.surface in ("floor", "lid")]
     walls = [pm for pm in p.modules if pm.surface not in ("floor", "lid")]
 
+    # laser panels sit inside the wall: reserve sheet thickness + play + rib
+    panel_room = {WALL_DIRS[lp.face]: lp.thickness + clr + 1.6 for lp in p.panels if lp.face in WALL_DIRS}
+
     def gap(pm: PlacedModule, d: tuple[float, float]) -> float:
         dirs = port_world_dirs(pm)
-        return e.port_gap if any(abs(a - d[0]) < 1e-3 and abs(b - d[1]) < 1e-3 for a, b in dirs) else e.wall_gap
+        g = e.port_gap if any(abs(a - d[0]) < 1e-3 and abs(b - d[1]) < 1e-3 for a, b in dirs) else e.wall_gap
+        return g + panel_room.get((round(d[0]), round(d[1])), 0.0)
 
     if e.auto_size:
         if flat:

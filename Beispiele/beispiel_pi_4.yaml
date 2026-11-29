@@ -127,3 +127,5 @@ modules:
   auto_cutouts: true
 cutouts: []
 vents: []
+panels: []
+addons: []

@@ -116,6 +116,12 @@ def run_checks(res: Result, build_volume: tuple[float, float, float]) -> list[Ch
             if v > MIN_OVERLAP:
                 out.append(Check(ERROR, "check_collision", {"a": mname, "b": pname, "v": f"{v:.1f}"}))
                 hits += 1
+    for pname, pr in res.panels.items():
+        for mname, msolid in res.modules.items():
+            v = _overlap(msolid, pr.solid)
+            if v > MIN_OVERLAP:
+                out.append(Check(ERROR, "check_collision", {"a": mname, "b": pname, "v": f"{v:.1f}"}))
+                hits += 1
     names = list(res.modules)
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
@@ -128,6 +134,11 @@ def run_checks(res: Result, build_volume: tuple[float, float, float]) -> list[Ch
             v = _overlap(body, msolid)
             if v > MIN_OVERLAP:
                 out.append(Check(ERROR, "check_collision", {"a": bname, "b": mname, "v": f"{v:.1f}"}))
+                hits += 1
+        for owner, boss in res.bosses:
+            v = _overlap(body, boss)
+            if v > MIN_OVERLAP:
+                out.append(Check(ERROR, "check_collision", {"a": bname, "b": owner, "v": f"{v:.1f}"}))
                 hits += 1
         for owner, d in res.domes:
             v = _overlap(body, d.add)
@@ -145,6 +156,19 @@ def run_checks(res: Result, build_volume: tuple[float, float, float]) -> list[Ch
     if not hits:
         out.append(Check(OK, "check_collision_ok", {}))
 
+    # laser panels: cutouts must lie inside the frame opening
+    for pname, pr in res.panels.items():
+        if pr.panel.face == "lid":
+            continue
+        w, h = pr.size
+        ow, oh = w - 2 * pr.panel.border, h - 2 * pr.panel.border
+        zc = res.geo.floor_top + h / 2
+        for c in res.cutouts:
+            if c.face != pr.panel.face:
+                continue
+            hw, hh = _half(c)
+            if abs(c.x) + hw > ow / 2 or abs(c.y - zc) + hh > oh / 2:
+                out.append(Check(WARN, "check_cutout_frame", {"cutout": _name(c), "panel": pname}))
     # 5. hints
     for key, params in res.notes:
         out.append(Check(WARN, key, params))

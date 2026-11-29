@@ -12,6 +12,8 @@ def print_orientation(name: str, part: Part) -> Part:
     """Lids and the DIN holder are printed upside down; everything sits on Z=0, centred."""
     if name.startswith(FLIP_FOR_PRINT):
         part = Rot(180, 0, 0) * part
+    elif name.startswith("Griff"):
+        part = Rot(90, 0, 0) * part          # handle lies on its side
     bb = part.bounding_box()
     return Pos(-bb.center().X, -bb.center().Y, -bb.min.Z) * part
 
@@ -27,8 +29,15 @@ def export_result(result, out_dir: str | Path, stem: str) -> list[Path]:
         export_stl(p, str(stl), tolerance=0.02, angular_tolerance=0.1)
         export_step(p, str(step))
         files += [stl, step]
+    from .laser import export_svg
+    for name, pr in result.panels.items():
+        files.append(export_svg(pr, out / f"{stem}_{name}.svg"))
     # assembly with modules for checking in a CAD program
     children = []
+    for name, pr in result.panels.items():
+        s = pr.solid
+        s.label, s.color = name, Color(0.95, 0.6, 0.2)
+        children.append(s)
     for name, part in result.parts.items():
         c = part.moved(part.location) if hasattr(part, "moved") else part
         c.label, c.color = name, Color(0.36, 0.56, 0.84)
@@ -84,7 +93,8 @@ def export_preview(result, out_dir: str | Path) -> dict[str, Path]:
         except OSError:
             pass
     files = {}
-    for i, (name, part) in enumerate({**result.parts, **result.modules}.items()):
+    panels = {n: pr.solid for n, pr in result.panels.items()}
+    for i, (name, part) in enumerate({**result.parts, **panels, **result.modules}.items()):
         f = out / f"p{i}.stl"
         if name in result.module_locs:
             pm, loc = result.module_locs[name]

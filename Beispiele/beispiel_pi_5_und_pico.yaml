@@ -108,8 +108,8 @@ modules:
     model_file: ''
     origin: library
   surface: floor
-  x: -1.25
-  y: -27.650000000000006
+  x: -12.75
+  y: -0.5
   angle: 0.0
   rotation: 0.0
   standoff: 5.0
@@ -155,10 +155,10 @@ modules:
     model_file: ''
     origin: library
   surface: floor
-  x: -1.7763568394002505e-15
-  y: 29.849999999999998
+  x: 44.75
+  y: -2.6999999999999993
   angle: 0.0
-  rotation: 270.0
+  rotation: 90.0
   standoff: 5.0
   mount: self_tapping
   thread: null
@@ -178,3 +178,5 @@ vents:
   slot_width: 2.0
   slot_angle: 45.0
   bar_width: 2.0
+panels: []
+addons: []
