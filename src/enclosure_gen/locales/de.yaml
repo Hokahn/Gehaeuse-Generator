@@ -1,33 +1,225 @@
 _language_name: Deutsch
 app_title: Gehäuse-Generator
 language: Sprache
-project: Projekt
-enclosure: Gehäuse
+project_name: Projektname
+new: Neu
+new_empty: Leeres Projekt
+new_project: Neues Gehäuse
+open: Öffnen
+save: Speichern
+theme_light: Hell
+theme_dark: Dunkel
+open_hint: Projektdatei (.yaml) hochladen oder ein gespeichertes Projekt wählen.
+open_upload: Projektdatei wählen
+open_recent: Gespeicherte Projekte
+
+tab_enclosure: Gehäuse
+tab_modules: Module
+tab_cutouts: Ausschnitte
+tab_vents: Lüftung
+tab_mounting: Montage
+tab_checks: Prüfung
+tab_settings: Einstellungen
+
+generate: Vorschau
+auto_place: Automatisch platzieren
+export: Exportieren
+auto_update: Automatisch aktualisieren
+show_lid: Deckel
+show_modules: Module
+drag_hint: "Maus: links drehen, rechts verschieben, Rad zoomen. Module am Boden oder Deckel lassen sich mit der Maus ziehen."
+working: Wird berechnet …
+outer_size: "Aussenmass: {l} × {w} × {h} mm"
+checks_errors: "{n} Fehler bei der Prüfung"
+checks_ok: Prüfung bestanden
+
+sec_shape: Form und Grösse
+shape: Gehäuseform
+shape_rect: Rechteck
+shape_circle: Kreis
+shape_polygon: Vieleck
+sides: Anzahl Ecken
+auto_size: Grösse automatisch aus den Modulen
+length: Länge X aussen (mm)
+width: Breite Y aussen (mm)
+diameter: Durchmesser aussen (mm)
+across_flats: Schlüsselweite aussen (mm)
+auto_height: Höhe automatisch
+height: Höhe aussen inkl. Deckel (mm)
+sec_walls: Wände
 wall: Wandstärke (mm)
 floor: Bodenstärke (mm)
 lid: Deckelstärke (mm)
 corner_radius: Eckenradius (mm)
+sec_material: Material und Abstände
+material: Material
 clearance: Spiel (mm)
 wall_gap: Abstand Modul zur Wand (mm)
+port_gap: Abstand an Anschluss-Seiten (mm)
 top_gap: Luft über den Modulen (mm)
 dome_wall: Wand um Bohrung im Dome (mm)
+sec_lid: Deckel
+lid_type: Deckelart
+lid_screw: Verschraubt
+lid_snap: Schnapphaken
+lid_slide: Schiebedeckel
+lid_height: Deckelhöhe (0 = flacher Deckel) (mm)
+lid_lip: Höhe Führungsrand (mm)
 lid_mount: Befestigung Deckel
 lid_thread: Gewinde Deckel
 insert_preset: Vorlage Einschmelzmuttern
-module: Modul
-standoff: Höhe über dem Boden (mm)
-mount: Befestigung Modul
+
 mount_heat_insert: Einschmelzmutter
 mount_self_tapping: Selbstschneidende Schraube
 mount_hex_nut: Sechskantmutter (eingeklebt)
-mount_glue_pin: Noppen (mit Sekundenkleber)
-mount_clip: Klemme (folgt)
-generate: Vorschau erzeugen
-export: STL + STEP exportieren
-working: Wird berechnet …
-exported: "Gespeichert in: {path}"
-outer_size: "Aussenmass: {l} × {w} × {h} mm"
-show_lid: Deckel anzeigen
+mount_glue_pin: Noppen (Sekundenkleber)
+mount_clip: Klemmen (Schnapper)
+
+library: Modul aus der Bibliothek
+add_module: Hinzufügen
+new_module: Neues Modul
+import_cad: STEP/STL importieren
+online_update: Online-Bibliothek laden
+import_hint: STEP- oder STL-Datei eines Moduls wählen. Die Platine muss flach liegen. Bei STEP werden die Löcher automatisch erkannt. Bitte die Werte danach kontrollieren.
+no_modules: Noch keine Module. Wähle oben ein Modul aus der Bibliothek.
+origin_library: Bibliothek
+origin_custom: Eigenes
+origin_import: Importiert
+origin_online: Online
+origin_photo: Foto
+verified: Masse mit offizieller Zeichnung geprüft
+not_verified: Masse nicht geprüft – bitte nachmessen
+source: Quelle
+cad_download: 3D-Modell
+surface: Montagefläche
+surface_floor: Boden
+surface_lid: Deckel (hängend)
+surface_front: Wand vorne
+surface_back: Wand hinten
+surface_left: Wand links
+surface_right: Wand rechts
+surface_wall: Wand (Winkel)
+angle: Winkel (0 = vorne, 90 = rechts)
+pos_along: Position entlang Wand (mm)
+pos_height: Höhe Mitte (mm)
+rotation: Drehung (°)
+standoff: Höhe über Fläche (mm)
+mount: Befestigung
+thread: Gewinde
+thread_default: "Modul-Standard ({thread})"
+port_sides: "Seiten mit Anschlüssen nach aussen:"
+side_-y: vorne
+side_+y: hinten
+side_-x: links
+side_+x: rechts
+side_top: oben
+auto_cutouts: Ausschnitte für diese Anschlüsse automatisch erzeugen
+edit: Bearbeiten
+save_own: In „Meine Module“ speichern
+duplicate: Duplizieren
+remove: Entfernen
+choose_module: Bitte zuerst ein Modul wählen.
+saved_to: "Gespeichert: {path}"
+module_editor: Modul bearbeiten
+name: Name
+m_length: Länge (mm)
+m_width: Breite (mm)
+m_height: Höhe gesamt (mm)
+m_pcb: Platinendicke (mm)
+m_hole_d: Lochdurchmesser (mm)
+m_edge_free: Freier Rand (mm)
+m_holes: "Löcher: eine Zeile pro Loch, x, y (von der Ecke unten links)"
+m_ports: "Anschlüsse: Name; Seite; Position; Höhe über Platine; Vorlage; Überstand"
+m_ports_help: "Seite: -y vorne, +y hinten, -x links, +x rechts, top oben. Vorlagen: {templates}"
+apply: Übernehmen
+apply_save: Übernehmen und speichern
+cancel: Abbrechen
 error: "Fehler: {msg}"
-theme_light: Hell
-theme_dark: Dunkel
+imported: "Import fertig: {n} Löcher erkannt. Bitte Masse kontrollieren."
+online_loading: Online-Bibliothek wird geladen …
+online_done: "{n} Module aus der Online-Bibliothek geladen."
+online_fail: "Online-Bibliothek nicht erreichbar: {msg}"
+
+face: Fläche
+face_front: Wand vorne
+face_back: Wand hinten
+face_left: Wand links
+face_right: Wand rechts
+face_wall: Wand (Winkel)
+face_lid: Deckel
+face_floor: Boden
+cutouts_hint: "Position auf Wänden: X = von der Wandmitte nach rechts (von aussen gesehen), Y = Höhe ab Unterkante. Auf Deckel und Boden: X/Y wie in der 3D-Ansicht."
+add_cutout: Ausschnitt hinzufügen
+template: Vorlage
+pos_x: X (mm)
+pos_y: Y (mm)
+cut_shape: Form
+cshape_round: Rund
+cshape_rect: Rechteckig
+cshape_slot: Langloch
+diameter_short: Durchmesser (mm)
+c_width: Breite (mm)
+c_height: Höhe (mm)
+c_radius: Eckenradius (mm)
+body_d: Bauteil dahinter Ø (mm)
+body_depth: Bauteil dahinter Tiefe (mm)
+auto_cutouts_list: Automatische Ausschnitte (von Modul-Anschlüssen)
+
+vents_hint: Fläche (Rechteck oder Kreis) auf eine Wand, den Deckel oder den Boden setzen. Die Schlitze füllen die Fläche automatisch.
+add_vent: Lüftung hinzufügen
+area: Fläche
+area_rect: Rechteck
+area_circle: Kreis
+slot_width: Schlitzbreite (mm)
+slot_angle: Schlitzwinkel (°)
+bar_width: Steg zwischen Schlitzen (mm)
+
+wall_tabs: Laschen für Wandmontage
+din_rail: Halter für Hutschiene TS35
+attach_none: Keine
+attach_integrated: Am Unterteil angeformt
+attach_separate: Separates Teil (angeschraubt)
+mounting_hint: "Separates Teil: Das Gehäuse wird von innen mit zwei Senkkopfschrauben darauf geschraubt. Angeformter Hutschienenhalter braucht beim Druck Stützmaterial."
+tab_screw_d: Schraubenloch Wand (mm)
+bracket_mount: Befestigung im Halter
+bracket_thread: Gewinde Halter
+
+run_checks: Jetzt prüfen
+checks_none: Noch nicht geprüft. Die Prüfung läuft auch automatisch beim Export.
+check_watertight_ok: "{part}: geschlossener Volumenkörper (wasserdicht)"
+check_watertight_fail: "{part}: nicht wasserdicht oder aus {n} Teilen – das STL ist fehlerhaft"
+check_volume_ok: "{part}: passt in den Bauraum ({size} mm)"
+check_volume_fail: "{part}: {size} mm passt nicht in den Bauraum {vol} mm"
+check_thin: "Zu dünn: {what} = {val} mm (mindestens {min} mm)"
+check_thin_ok: "Keine Wand dünner als {min} mm"
+check_collision: "Kollision: {a} mit {b} ({v} mm³)"
+check_collision_ok: Keine Kollisionen zwischen Modulen, Domes und Ausschnitten
+check_outside: "{module} ragt aus dem Gehäuse"
+check_no_port_data: "{module}: für Seite {side} sind keine Anschlüsse hinterlegt – kein Ausschnitt erzeugt"
+check_port_not_wall: "{module}: Anschluss {port} zeigt nicht auf eine Wand – Modul drehen"
+check_din_support: Angeformter Hutschienenhalter braucht beim Druck Stützmaterial
+check_din_narrow: Gehäuse ist schmaler als 40 mm – der Hutschienenhalter steht seitlich über
+check_no_holes: "{module}: keine Befestigungslöcher – Befestigung „Klemmen“ wählen"
+check_unverified: "{module}: Masse nicht mit der offiziellen Zeichnung geprüft – bitte nachmessen"
+export_with_errors: Die Prüfung hat Fehler gefunden. Trotzdem exportieren?
+export_anyway: Trotzdem exportieren
+exported: "Exportiert nach: {path}"
+open_folder: Ordner öffnen
+
+err_slide_rect: Schiebedeckel gibt es nur bei rechteckigen Gehäusen.
+err_lid_mount: Diese Befestigung ist für den Deckel nicht möglich.
+err_wall_module_circle: "{module}: An runden Wänden können keine Module montiert werden."
+
+printer: Drucker
+custom_printer: Eigener Drucker
+build_volume: "Bauraum: {v}"
+folders: Ordner
+out_dir: Export
+proj_dir: Projekte
+lib_dir: Meine Module
+tables: Tabellen
+tables_hint: Einschmelzmuttern, Materialien, Drucker und Ausschnitt-Vorlagen stehen in YAML-Dateien, die du anpassen kannst. Danach „Neu laden“ drücken.
+tables_open: Tabellen-Ordner öffnen
+tables_reload: Neu laden
+online_library: Online-Bibliothek
+library_url: Adresse der Online-Bibliothek
