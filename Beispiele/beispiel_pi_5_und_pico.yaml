@@ -1,0 +1,180 @@
+format_version: 1
+name: Beispiel Pi 5 und Pico
+enclosure:
+  shape: rect
+  sides: 6
+  auto_size: true
+  length: 100.0
+  width: 70.0
+  diameter: 100.0
+  auto_height: true
+  height: 40.0
+  wall: 2.0
+  floor: 2.0
+  lid: 2.0
+  corner_radius: 3.0
+  material: PETG
+  clearance: 0.2
+  wall_gap: 2.0
+  port_gap: 0.5
+  top_gap: 2.0
+  dome_wall: 1.6
+  lid_type: snap
+  lid_height: 0.0
+  lid_mount: heat_insert
+  lid_thread: M3
+  lid_lip: 3.0
+  insert_preset: Generisch
+mounting:
+  wall_tabs: none
+  din_rail: none
+  tab_screw_d: 4.5
+  bracket_mount: hex_nut
+  bracket_thread: M3
+modules:
+- module:
+    name: Raspberry Pi 5
+    length: 85.0
+    width: 56.0
+    height: 17.6
+    pcb_thickness: 1.6
+    hole_diameter: 2.7
+    thread: M2.5
+    holes:
+    - x: 3.5
+      y: 3.5
+    - x: 61.5
+      y: 3.5
+    - x: 3.5
+      y: 52.5
+    - x: 61.5
+      y: 52.5
+    ports:
+    - name: USB-C Strom
+      side: -y
+      a: 11.2
+      b: 1.6
+      template: USB-C
+      w: 0.0
+      h: 0.0
+      overhang: 1.0
+    - name: Micro-HDMI 0
+      side: -y
+      a: 25.8
+      b: 1.5
+      template: Micro-HDMI
+      w: 0.0
+      h: 0.0
+      overhang: 1.0
+    - name: Micro-HDMI 1
+      side: -y
+      a: 39.2
+      b: 1.5
+      template: Micro-HDMI
+      w: 0.0
+      h: 0.0
+      overhang: 1.0
+    - name: Ethernet
+      side: +x
+      a: 10.2
+      b: 6.75
+      template: Ethernet RJ45
+      w: 0.0
+      h: 0.0
+      overhang: 2.5
+    - name: USB A
+      side: +x
+      a: 29.1
+      b: 8.0
+      template: USB-A doppelt
+      w: 0.0
+      h: 0.0
+      overhang: 2.5
+    - name: USB B
+      side: +x
+      a: 47.0
+      b: 8.0
+      template: USB-A doppelt
+      w: 0.0
+      h: 0.0
+      overhang: 2.5
+    edge_free: 1.0
+    default_mount: null
+    notes: Masse, Lochbild und Lage der Anschlüsse aus der offiziellen Zeichnung (Text
+      ausgelesen 29.11.2026).
+    source: https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf
+    verified: true
+    cad_url: https://datasheets.raspberrypi.com/
+    model_file: ''
+    origin: library
+  surface: floor
+  x: -1.25
+  y: -27.650000000000006
+  angle: 0.0
+  rotation: 0.0
+  standoff: 5.0
+  mount: heat_insert
+  thread: null
+  port_sides:
+  - -y
+  - +x
+  auto_cutouts: true
+- module:
+    name: Raspberry Pi Pico
+    length: 51.0
+    width: 21.0
+    height: 4.0
+    pcb_thickness: 1.0
+    hole_diameter: 2.1
+    thread: M2
+    holes:
+    - x: 2.0
+      y: 4.8
+    - x: 2.0
+      y: 16.2
+    - x: 49.0
+      y: 4.8
+    - x: 49.0
+      y: 16.2
+    ports:
+    - name: Micro-USB
+      side: -x
+      a: 10.5
+      b: 1.3
+      template: Micro-USB
+      w: 0.0
+      h: 0.0
+      overhang: 1.3
+    edge_free: 1.0
+    default_mount: null
+    notes: Werte aus dem Datenblatt übernommen, nicht maschinell geprüft.
+    source: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (Kapitel Mechanical
+      Specification)
+    verified: false
+    cad_url: https://datasheets.raspberrypi.com/
+    model_file: ''
+    origin: library
+  surface: floor
+  x: -1.7763568394002505e-15
+  y: 29.849999999999998
+  angle: 0.0
+  rotation: 270.0
+  standoff: 5.0
+  mount: self_tapping
+  thread: null
+  port_sides:
+  - -x
+  auto_cutouts: true
+cutouts: []
+vents:
+- face: lid
+  angle: 0.0
+  x: 0.0
+  y: 0.0
+  area: circle
+  w: 30.0
+  h: 15.0
+  d: 40.0
+  slot_width: 2.0
+  slot_angle: 45.0
+  bar_width: 2.0

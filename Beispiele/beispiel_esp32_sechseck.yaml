@@ -1,0 +1,117 @@
+format_version: 1
+name: Beispiel ESP32 Sechseck
+enclosure:
+  shape: polygon
+  sides: 6
+  auto_size: false
+  length: 100.0
+  width: 70.0
+  diameter: 100.0
+  auto_height: true
+  height: 40.0
+  wall: 2.0
+  floor: 2.0
+  lid: 2.0
+  corner_radius: 3.0
+  material: PLA
+  clearance: 0.2
+  wall_gap: 2.0
+  port_gap: 0.5
+  top_gap: 2.0
+  dome_wall: 1.6
+  lid_type: screw
+  lid_height: 0.0
+  lid_mount: self_tapping
+  lid_thread: M3
+  lid_lip: 3.0
+  insert_preset: Generisch
+mounting:
+  wall_tabs: integrated
+  din_rail: none
+  tab_screw_d: 4.5
+  bracket_mount: hex_nut
+  bracket_thread: M3
+modules:
+- module:
+    name: ESP32 DevKitC V4
+    length: 54.4
+    width: 27.9
+    height: 5.0
+    pcb_thickness: 1.6
+    hole_diameter: 0.0
+    thread: M2
+    holes: []
+    ports:
+    - name: Micro-USB
+      side: -x
+      a: 13.95
+      b: 1.5
+      template: Micro-USB
+      w: 0.0
+      h: 0.0
+      overhang: 1.0
+    edge_free: 1.0
+    default_mount: clip
+    notes: Keine Befestigungslöcher, darum Klemmen. Stiftleisten unten brauchen genug
+      Höhe über dem Boden.
+    source: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+      (Massblatt esp32_devkitc_v4_dimensions)
+    verified: false
+    cad_url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+    model_file: ''
+    origin: library
+  surface: floor
+  x: 0.0
+  y: -19.3
+  angle: 0.0
+  rotation: 90.0
+  standoff: 6.0
+  mount: clip
+  thread: null
+  port_sides:
+  - -x
+  auto_cutouts: true
+cutouts:
+- face: wall
+  angle: 180.0
+  x: 0.0
+  y: 11.0
+  shape: round
+  w: 10.0
+  h: 5.0
+  d: 12.7
+  r: 0.0
+  rotation: 0.0
+  template: Kabelverschraubung PG7
+  body_d: 19.0
+  body_depth: 10.0
+  label: ''
+- face: wall
+  angle: 120.0
+  x: 0.0
+  y: 11.0
+  shape: round
+  w: 10.0
+  h: 5.0
+  d: 4.0
+  r: 0.0
+  rotation: 0.0
+  template: Taster 6 mm
+  body_d: 0.0
+  body_depth: 0.0
+  label: ''
+- face: lid
+  angle: 0.0
+  x: 0.0
+  y: 0.0
+  shape: round
+  w: 10.0
+  h: 5.0
+  d: 5.1
+  r: 0.0
+  rotation: 0.0
+  template: LED 5 mm
+  body_d: 0.0
+  body_depth: 0.0
+  label: ''
+vents: []
