@@ -1,0 +1,20 @@
+name: Raspberry Pi 5
+length: 85.0
+width: 56.0
+height: 17.6
+pcb_thickness: 1.6
+hole_diameter: 2.7
+thread: M2.5
+holes: [{x: 3.5, y: 3.5}, {x: 61.5, y: 3.5}, {x: 3.5, y: 52.5}, {x: 61.5, y: 52.5}]
+ports:
+  - {name: USB-C Strom, side: -y, a: 11.2, b: 1.6, template: USB-C}
+  - {name: Micro-HDMI 0, side: -y, a: 25.8, b: 1.5, template: Micro-HDMI}
+  - {name: Micro-HDMI 1, side: -y, a: 39.2, b: 1.5, template: Micro-HDMI}
+  - {name: Ethernet, side: +x, a: 10.2, b: 6.75, template: Ethernet RJ45, overhang: 2.5}
+  - {name: USB A, side: +x, a: 29.1, b: 8.0, template: USB-A doppelt, overhang: 2.5}
+  - {name: USB B, side: +x, a: 47.0, b: 8.0, template: USB-A doppelt, overhang: 2.5}
+source: https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf
+verified: true
+notes: Masse, Lochbild und Lage der Anschlüsse aus der offiziellen Zeichnung (Text ausgelesen 29.11.2026).
+cad_url: https://datasheets.raspberrypi.com/
+origin: library

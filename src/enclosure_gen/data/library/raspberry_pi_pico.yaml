@@ -1,0 +1,15 @@
+name: Raspberry Pi Pico
+length: 51.0
+width: 21.0
+height: 4.0
+pcb_thickness: 1.0
+hole_diameter: 2.1
+thread: M2
+holes: [{x: 2.0, y: 4.8}, {x: 2.0, y: 16.2}, {x: 49.0, y: 4.8}, {x: 49.0, y: 16.2}]
+ports:
+  - {name: Micro-USB, side: -x, a: 10.5, b: 1.3, template: Micro-USB, overhang: 1.3}
+source: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (Kapitel Mechanical Specification)
+verified: false
+notes: Werte aus dem Datenblatt übernommen, nicht maschinell geprüft.
+cad_url: https://datasheets.raspberrypi.com/
+origin: library

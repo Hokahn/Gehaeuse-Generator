@@ -1,0 +1,16 @@
+name: Arduino Nano
+length: 43.2
+width: 17.8
+height: 4.5
+pcb_thickness: 1.6
+hole_diameter: 1.78
+thread: M2
+holes: [{x: 1.78, y: 1.78}, {x: 41.4, y: 1.78}, {x: 1.78, y: 16.0}, {x: 41.4, y: 16.0}]
+ports:
+  - {name: Mini-USB, side: -x, a: 8.9, b: 2.0, template: Mini-USB, overhang: 1.0}
+default_mount: glue_pin
+source: https://docs.arduino.cc/hardware/nano (CAD-Dateien A000005; offizielle Angabe 45 × 18 mm)
+verified: false
+notes: Löcher sind für M2 zu klein, darum Noppen oder Klemmen. Stiftleisten unten brauchen genug Höhe über dem Boden.
+cad_url: https://docs.arduino.cc/hardware/nano
+origin: library
