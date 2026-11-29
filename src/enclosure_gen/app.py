@@ -18,8 +18,8 @@ from .fasteners import insert_presets, threads
 from .features import apply_template
 from .i18n import t
 from .layout import auto_place
-from .model import (Attach, Cutout, Hole, LidType, ModuleDef, MountType, PlacedModule, Port, Project,
-                    ShapeType, Vent)
+from .model import (Addon, Attach, Cutout, Hole, LaserPanel, LidType, ModuleDef, MountType, PlacedModule, Port,
+                    Project, ShapeType, Vent)
 from .settings import (AppSettings, copy_tables, cutout_templates, materials, output_dir, printers,
                        projects_dir, reload_tables, user_library_dir)
 
@@ -110,6 +110,7 @@ def index() -> None:  # noqa: C901 – one page, many small parts
                 tab_cut = ui.tab(t("tab_cutouts"), icon="crop_free")
                 tab_vent = ui.tab(t("tab_vents"), icon="air")
                 tab_mount = ui.tab(t("tab_mounting"), icon="hardware")
+                tab_laser = ui.tab(t("tab_laser"), icon="flare")
                 tab_chk = ui.tab(t("tab_checks"), icon="fact_check")
                 tab_set = ui.tab(t("tab_settings"), icon="settings")
             with ui.tab_panels(tabs, value=tab_enc).classes("w-full"):
@@ -123,6 +124,8 @@ def index() -> None:  # noqa: C901 – one page, many small parts
                     vents_panel()
                 with ui.tab_panel(tab_mount):
                     mounting_panel()
+                with ui.tab_panel(tab_laser):
+                    laser_panel()
                 with ui.tab_panel(tab_chk):
                     checks_panel()
                 with ui.tab_panel(tab_set):
@@ -250,6 +253,7 @@ def modules_panel() -> None:
         with ui.row().classes("gap-1"):
             ui.button(t("new_module"), icon="edit_note", on_click=lambda: module_editor(None)).props("dense flat")
             ui.button(t("import_cad"), icon="upload_file", on_click=lambda: import_dialog.open()).props("dense flat")
+            ui.button(t("photo_btn"), icon="photo_camera", on_click=photo_dialog).props("dense flat")
             ui.button(t("online_update"), icon="cloud_download", on_click=online_update).props("dense flat")
         with ui.dialog() as import_dialog, ui.card():
             ui.label(t("import_hint"))
@@ -357,10 +361,14 @@ def save_own(md: ModuleDef) -> None:
     modules_panel.refresh()
 
 
-def module_editor(pm: PlacedModule | None) -> None:
-    md = pm.module.model_copy(deep=True) if pm else ModuleDef(name=t("new_module"), length=50, width=30, height=10)
-    with ui.dialog() as dlg, ui.card().classes("w-[560px]"):
+def module_editor(pm: PlacedModule | None, md_init: ModuleDef | None = None, image: str | None = None) -> None:
+    md = pm.module.model_copy(deep=True) if pm else (
+        md_init or ModuleDef(name=t("new_module"), length=50, width=30, height=10))
+    with ui.dialog() as dlg, ui.card().classes("w-[760px]" if image else "w-[560px]"):
         ui.label(t("module_editor")).classes("text-h6")
+        if image:
+            ui.label(t("photo_check")).classes("text-sm text-bold")
+            ui.image(image).classes("w-full").style("max-height: 380px; object-fit: contain")
         ui.input(t("name")).bind_value(md, "name").classes("w-full")
         with ui.row().classes("w-full no-wrap"):
             for attr in ("length", "width", "height"):
@@ -538,6 +546,107 @@ def mounting_panel() -> None:
         num(t("tab_screw_d"), mo, "tab_screw_d", 2, 10)
         sel(t("bracket_mount"), opts("mount", [m.value for m in LID_MOUNTS]), mo, "bracket_mount", MountType)
         sel(t("bracket_thread"), threads(), mo, "bracket_thread")
+        addons_section()
+
+
+ADDON_KINDS = ["feet", "foot_recess", "magnets", "tripod", "handle"]
+ADDON_DEFAULTS = {"feet": dict(d=10.0, h=3.0), "foot_recess": dict(d=10.5, h=1.0),
+                  "magnets": dict(d=10.2, h=2.0), "tripod": dict(), "handle": dict(length=80.0)}
+
+
+def set_addon_kind(a: Addon, kind: str) -> None:
+    if kind == a.kind:
+        return
+    a.kind = kind
+    for k, v in ADDON_DEFAULTS[kind].items():
+        setattr(a, k, v)
+    mounting_panel.refresh()
+
+
+def addons_section() -> None:
+    p = S.project
+    ui.label(t("addons")).classes("text-bold mt-3")
+    ui.button(t("add_addon"), icon="add", on_click=lambda: (p.addons.append(Addon()), mounting_panel.refresh())) \
+        .props("dense")
+    for i, a in enumerate(p.addons):
+        with ui.expansion(f"{i + 1}. {t('addon_' + a.kind)}", value=True).classes("w-full border rounded"):
+            ui.select(opts("addon", ADDON_KINDS), label=t("addon_kind"), value=a.kind,
+                      on_change=lambda ev, a=a: set_addon_kind(a, ev.value)).props("dense").classes("w-full")
+            if a.kind in ("feet", "foot_recess", "magnets"):
+                with ui.row().classes("w-full no-wrap gap-1"):
+                    num(t("addon_d"), a, "d", 2, 60)
+                    num(t("addon_h_" + a.kind), a, "h", 0.3, 30)
+                    num(t("addon_inset"), a, "inset", 2, 60)
+            else:
+                with ui.row().classes("w-full no-wrap gap-1"):
+                    num(t("pos_x"), a, "x", -500, 500, 0.5)
+                    num(t("pos_y"), a, "y", -500, 500, 0.5)
+                    if a.kind == "handle":
+                        num(t("addon_length"), a, "length", 40, 300)
+            ui.label(t("addon_hint_" + a.kind)).classes("text-xs text-grey")
+            ui.button(icon="delete", on_click=lambda i=i: (p.addons.pop(i), mounting_panel.refresh())) \
+                .props("dense flat color=negative")
+
+
+@ui.refreshable
+def laser_panel() -> None:
+    p = S.project
+    faces = ["front", "back", "left", "right", "lid"] if p.enclosure.shape == ShapeType.RECT else ["lid"]
+    with ui.column().classes("w-full gap-1"):
+        ui.label(t("laser_hint")).classes("text-xs text-grey")
+
+        def add():
+            free = [f for f in faces if f not in {lp.face for lp in p.panels}]
+            if free:
+                p.panels.append(LaserPanel(face=free[0]))
+                laser_panel.refresh()
+        ui.button(t("add_panel"), icon="add", on_click=add).props("dense")
+        for i, lp in enumerate(p.panels):
+            with ui.expansion(f"{i + 1}. {t('face_' + lp.face)} · {lp.material} {lp.thickness:g} mm", value=True) \
+                    .classes("w-full border rounded"):
+                sel(t("face"), opts("face", faces), lp, "face", on_change=laser_panel.refresh)
+                ui.input(t("panel_material")).bind_value(lp, "material").props("dense").classes("w-full")
+                with ui.row().classes("w-full no-wrap gap-1"):
+                    num(t("panel_thickness"), lp, "thickness", 0.5, 15)
+                    num(t("panel_kerf"), lp, "kerf", 0, 0.6, 0.01, "%.2f")
+                    if lp.face != "lid":
+                        num(t("panel_border"), lp, "border", 1, 30)
+                ui.button(icon="delete", on_click=lambda i=i: (p.panels.pop(i), laser_panel.refresh())) \
+                    .props("dense flat color=negative")
+
+
+def photo_dialog() -> None:
+    from .photo import PhotoError, measure_file
+    with ui.dialog() as dlg, ui.card().classes("w-[560px]"):
+        ui.label(t("photo_title")).classes("text-h6")
+        ui.label(t("photo_hint")).classes("text-sm")
+        grid = ui.select({"auto": t("photo_grid_auto"), "1": "1 mm", "2": "2 mm", "5": "5 mm", "10": "10 mm"},
+                         value="auto", label=t("photo_grid")).props("dense").classes("w-full")
+        busy = ui.label("")
+
+        async def on_up(ev: events.UploadEventArguments):
+            import base64
+            dest = Path(tempfile.gettempdir()) / "enclosure_photo"
+            dest.mkdir(exist_ok=True)
+            f = dest / Path(ev.file.name).name
+            await ev.file.save(f)
+            busy.text = t("working")
+            try:
+                res = await run.io_bound(measure_file, str(f), None if grid.value == "auto" else float(grid.value))
+            except PhotoError as ex:
+                busy.text = ""
+                ui.notify(t(ex.key), type="negative", timeout=10000)
+                return
+            for w in res.warnings:
+                ui.notify(t(w), type="warning", timeout=10000)
+            md = ModuleDef(name=t("photo_module"), length=res.length, width=res.width, height=10.0,
+                           holes=[Hole(x=x, y=y) for x, y in res.holes], hole_diameter=res.hole_d or 2.7,
+                           origin="photo", verified=False, source=t("photo_source", grid=res.grid_mm),
+                           notes=t("photo_height_note"))
+            dlg.close()
+            module_editor(None, md, "data:image/png;base64," + base64.b64encode(res.overlay_png).decode())
+        ui.upload(label=t("photo_upload"), auto_upload=True, on_upload=on_up).props('accept="image/*"')
+    dlg.open()
 
 
 @ui.refreshable
@@ -697,8 +806,12 @@ def draw() -> None:
                 continue
             if is_module and not S.show_modules:
                 continue
-            color = MODULE_COLOR if is_module else PART_COLORS.get(name, "#888888")
-            obj = scene.stl(f"/preview/{f.name}?v={stamp}").material(color, opacity=0.5 if name == "Deckel" else 1.0)
+            color = MODULE_COLOR if is_module else ("#f0a040" if name.startswith("Platte") else
+                                                    PART_COLORS.get(name, "#888888"))
+            opacity = 0.5 if name in ("Deckel", "Platte_Deckel") else (0.75 if name.startswith("Platte") else 1.0)
+            if name == "Platte_Deckel" and not S.show_lid:
+                continue
+            obj = scene.stl(f"/preview/{f.name}?v={stamp}").material(color, opacity=opacity)
             obj.with_name(name)
             if is_module:
                 pm, _ = S.result.module_locs[name]

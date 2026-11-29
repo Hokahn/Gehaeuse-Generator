@@ -223,3 +223,53 @@ tables_open: Open tables folder
 tables_reload: Reload
 online_library: Online library
 library_url: Online library address
+
+# ---- Version 1.1
+tab_laser: Laser
+laser_hint: "Walls (rectangles only) or the lid made from sheets (acrylic, plywood) instead of printing. Wall panels sit inside behind a printed frame, held by ribs and by the lid. Export creates one SVG per panel (1:1 in mm, red cut lines)."
+add_panel: Add panel
+panel_material: Material
+panel_thickness: Sheet thickness (mm)
+panel_kerf: Laser kerf (mm)
+panel_border: Frame width (mm)
+addons: Add-ons
+add_addon: Add add-on
+addon_kind: Type
+addon_feet: Feet (printed)
+addon_foot_recess: Recesses for rubber feet
+addon_magnets: Magnets
+addon_tripod: Tripod thread 1/4"
+addon_handle: Handle
+addon_d: Diameter (mm)
+addon_h_feet: Height (mm)
+addon_h_foot_recess: Depth (mm)
+addon_h_magnets: Magnet thickness (mm)
+addon_inset: Distance from the corner (mm)
+addon_length: Length (mm)
+addon_hint_feet: Four feet in the corners below the floor.
+addon_hint_foot_recess: Four shallow recesses in the floor for self-adhesive rubber feet. The depth is limited so the floor stays thick enough.
+addon_hint_magnets: Four pockets from below for disc magnets (glue them in), reinforced inside.
+addon_hint_tripod: "Glue a 1/4\"-20 hex nut (11.1 mm across flats) in from inside, hole downwards for the tripod screw."
+addon_hint_handle: Separate part, screwed on from inside with two M3 screws into heat-set inserts in the handle.
+photo_btn: Measure from photo
+photo_title: Dimensions from a photo
+photo_hint: "Put the module flat on graph paper and take a photo from above. The whole sheet must be visible, good light, few shadows. The program detects the grid, corrects the perspective and measures outline and holes. Then you check the values."
+photo_grid: Grid spacing
+photo_grid_auto: Detect automatically
+photo_upload: Choose photo
+photo_module: Module from photo
+photo_source: "Measured from photo (grid {grid} mm)"
+photo_height_note: "A photo from above cannot measure the height – please enter it by hand."
+photo_check: "Check: red = detected outline, blue = detected holes. Check and correct the values below."
+photo_no_paper: No sheet of paper found. The whole sheet must be in the photo, on a darker background.
+photo_no_grid: No grid detected. Choose the grid spacing by hand or take a sharper photo.
+photo_no_module: No module detected on the paper.
+photo_unreadable: The image file cannot be read.
+photo_warn_skew: The grid differs in X and Y – take the photo as straight from above as possible.
+photo_warn_resolution: The photo is very small – dimensions will be inaccurate.
+photo_warn_no_holes: No holes detected – please enter them by hand.
+err_laser_lid_snap: A lid made from a sheet is only possible screwed or as a sliding lid.
+err_laser_wall_rect: Wall panels are only available for rectangular enclosures.
+err_laser_slide_front: With a sliding lid the front wall cannot be a panel.
+check_cutout_frame: "{cutout}: partly behind the frame of {panel} – make the frame narrower or move the cutout"
+check_recess_floor: "Rubber feet recesses: floor ({floor} mm) too thin – make the floor thicker"
