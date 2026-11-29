@@ -1,0 +1,16 @@
+name: Arduino Uno R3
+length: 68.6
+width: 53.3
+height: 13.0
+pcb_thickness: 1.6
+hole_diameter: 3.2
+thread: M3
+holes: [{x: 14.0, y: 2.5}, {x: 15.3, y: 50.7}, {x: 66.1, y: 7.6}, {x: 66.1, y: 35.5}]
+ports:
+  - {name: USB-B, side: -x, a: 37.8, b: 5.5, template: USB-B, overhang: 6.2}
+  - {name: DC-Buchse, side: -x, a: 7.8, b: 5.5, template: DC-Buchse Platine, overhang: 1.8}
+source: https://docs.arduino.cc/hardware/uno-rev3 (CAD-Dateien / Datenblatt A000066)
+verified: false
+notes: Werte aus der Arduino-Zeichnung übernommen, nicht maschinell geprüft. Bitte nachmessen.
+cad_url: https://docs.arduino.cc/hardware/uno-rev3
+origin: library

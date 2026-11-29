@@ -1,0 +1,10 @@
+# Liste der Module der Online-Bibliothek
+modules:
+  - arduino_nano.yaml
+  - arduino_uno_r3.yaml
+  - esp32_devkitc_v4.yaml
+  - raspberry_pi_3b.yaml
+  - raspberry_pi_4b.yaml
+  - raspberry_pi_5.yaml
+  - raspberry_pi_pico.yaml
+  - raspberry_pi_zero_2_w.yaml

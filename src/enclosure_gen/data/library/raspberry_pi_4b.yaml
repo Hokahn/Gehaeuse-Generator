@@ -1,0 +1,21 @@
+name: Raspberry Pi 4B
+length: 85.0
+width: 56.0
+height: 17.4
+pcb_thickness: 1.4
+hole_diameter: 2.7
+thread: M2.5
+holes: [{x: 3.5, y: 3.5}, {x: 61.5, y: 3.5}, {x: 3.5, y: 52.5}, {x: 61.5, y: 52.5}]
+ports:
+  - {name: USB-C Strom, side: -y, a: 11.2, b: 1.6, template: USB-C}
+  - {name: Micro-HDMI 0, side: -y, a: 26.0, b: 1.5, template: Micro-HDMI}
+  - {name: Micro-HDMI 1, side: -y, a: 39.5, b: 1.5, template: Micro-HDMI}
+  - {name: Audio, side: -y, a: 54.0, b: 3.0, template: Klinke 3.5 mm}
+  - {name: USB 2.0, side: +x, a: 9.0, b: 8.0, template: USB-A doppelt, overhang: 2.5}
+  - {name: USB 3.0, side: +x, a: 27.0, b: 8.0, template: USB-A doppelt, overhang: 2.5}
+  - {name: Ethernet, side: +x, a: 45.75, b: 6.75, template: Ethernet RJ45, overhang: 2.5}
+source: https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf
+verified: false
+notes: Lochbild aus offizieller Zeichnung; Lage der Anschlüsse bitte am Board nachmessen.
+cad_url: https://datasheets.raspberrypi.com/
+origin: library
