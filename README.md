@@ -15,6 +15,9 @@ und **STEP** (für CAD-Programme). Du gibst die Module ein, das Programm baut da
 - Automatisches Platzieren der Module, danach mit der Maus verschiebbar
 - Wandlaschen und Halter für Hutschiene TS35 (angeformt oder als separates Teil)
 - Prüfung vor dem Export: wasserdicht, passt in den Drucker, keine zu dünnen Wände, keine Kollisionen
+- **Neu in 1.1:** Wände und Deckel aus Acryl oder Holz – SVG-Dateien für den Lasercutter
+- **Neu in 1.1:** Anbauteile: Füsse, Mulden für Gummifüsse, Magnete, Stativgewinde, Griff
+- **Neu in 1.1:** Masse eines Moduls aus einem Foto auf Millimeterpapier
 - Oberfläche auf Deutsch und Englisch, hell und dunkel
 
 ---
@@ -115,13 +118,50 @@ Die Schlitze füllen die Fläche automatisch.
 - Bei separaten Teilen wird das Gehäuse von innen mit zwei Senkkopfschrauben auf den Halter
   geschraubt. Im Halter: Sechskantmutter, Einschmelzmutter oder selbstschneidend.
 
-### 6. Register „Prüfung“
+**Anbauteile** (unten im Register „Montage“):
+- **Füsse:** vier gedruckte Füsse unter dem Boden
+- **Mulden für Gummifüsse:** flache Vertiefungen für selbstklebende Gummifüsse
+- **Magnete:** Taschen von unten für Scheibenmagnete (einkleben), z. B. für Metallschränke
+- **Stativgewinde 1/4":** Sechskantmutter 1/4"-20 von innen einkleben, das Gehäuse passt auf jedes Fotostativ
+- **Griff:** separates Teil, wird von innen mit zwei M3-Schrauben festgeschraubt
+
+### 6. Register „Laser“ (neu in 1.1)
+
+Wände (bei rechteckigen Gehäusen) oder den Deckel aus einer Platte (Acryl, Sperrholz) machen statt drucken.
+„Platte hinzufügen“, dann Fläche, Material, **Plattendicke** und **Schnittbreite** des Lasers
+(typisch 0.1–0.2 mm) eintragen.
+
+- **Wandplatte:** Die gedruckte Wand wird zum Rahmen (Rahmenbreite einstellbar). Die Platte sitzt innen
+  hinter dem Rahmen, Rippen am Boden und an den Seiten halten sie, der Deckel hält sie oben.
+  Einbauen: Platte vor dem Schliessen des Deckels von oben einschieben.
+- **Deckelplatte:** Der ganze Deckel ist eine Platte mit den Schraubenlöchern.
+- Ausschnitte und Lüftung auf dieser Fläche kommen automatisch in die Platte.
+- Beim Export entsteht pro Platte eine **SVG-Datei** im Massstab 1:1 in Millimetern mit roten
+  Haarlinien. Die Schnittbreite ist schon eingerechnet (Aussenkontur etwas grösser, Löcher etwas kleiner).
+  In der Laser-Software (z. B. LightBurn) die SVG öffnen und rote Linien auf „Schneiden“ stellen.
+
+### 7. Messen aus einem Foto (neu in 1.1)
+
+1. Modul flach auf **Millimeterpapier** legen. Das ganze Blatt muss aufs Foto, am besten auf einem
+   dunkleren Tisch, mit gutem Licht und wenig Schatten.
+2. Möglichst gerade von oben fotografieren.
+3. Im Register „Module“ auf **Aus Foto messen** klicken und das Foto wählen.
+   Die Rasterweite erkennt das Programm selbst (oder von Hand 1/2/5/10 mm wählen).
+4. Das Programm erkennt das Blatt, korrigiert die Perspektive, findet das Raster und misst
+   Umriss und Löcher.
+5. Es öffnet sich der Modul-Editor mit einem **Kontrollbild**: Rot = erkannter Umriss,
+   Blau = erkannte Löcher. Werte prüfen und korrigieren. Die **Höhe** kann ein Foto von oben nicht
+   messen – bitte von Hand eintragen. Mit „Übernehmen“ kommt das Modul ins Gehäuse.
+
+Genauigkeit: etwa ±1 mm. Für Löcher, die genau passen müssen, lieber mit der Schieblehre nachmessen.
+
+### 8. Register „Prüfung“
 
 Prüft, ob alle Teile geschlossen (wasserdicht) sind, in den Bauraum deines Druckers passen,
 keine Wand dünner als 1.2 mm ist und nichts kollidiert. Die Prüfung läuft beim Export automatisch.
 Grün = in Ordnung, gelb = Hinweis, rot = Fehler.
 
-### 7. Register „Einstellungen“
+### 9. Register „Einstellungen“
 
 - **Drucker:** Bambu Lab A1 ist voreingestellt. Andere Drucker wählen oder „Eigener Drucker“ mit Bauraum.
 - **Ordner** für Export, Projekte und eigene Module
@@ -157,6 +197,7 @@ Grün = in Ordnung, gelb = Hinweis, rot = Fehler.
 | Beispiel ESP32 Sechseck | Vieleck, Klemmen statt Schrauben, Kabelverschraubung, Taster, LED, Wandlaschen |
 | Beispiel Zero Hutschiene | Schiebedeckel, separater Hutschienenhalter, Sechskantmuttern, seitliche Lüftung |
 | Beispiel Uno rund | rundes Gehäuse, Deckel als Wanne, Noppen, DC-Buchse und Kippschalter |
+| Beispiel Laser-Front | Front und Deckel aus Acryl (SVG), Füsse, Griff |
 
 ---
 
@@ -202,11 +243,14 @@ Neue Version veröffentlichen: `.exe` mit dem Build-Skript bauen, dann auf GitHu
 | `features.py` | Ausschnitte, Anschluss-Ausschnitte, Lüftung |
 | `accessories.py` | Wandlaschen, Hutschienenhalter |
 | `checks.py` | Prüfungen vor dem Export |
+| `laser.py` | Platten für den Lasercutter, SVG-Export |
+| `addons.py` | Füsse, Magnete, Stativgewinde, Griff |
+| `photo.py` | Masse aus einem Foto (OpenCV) |
 | `library.py` | Modulbibliothek, Import, Online-Bibliothek |
 | `app.py` | Oberfläche |
 | `locales/*.yaml` | Texte; neue Sprache = Datei kopieren und übersetzen |
 
-Geplante Funktionen für Version 2 (Masse aus Foto, SVG für den Lasercutter, Anbauteile):
+Wie die Funktionen von Version 1.1 aufgebaut sind (Foto, Laser, Anbauteile):
 siehe [docs/Version-2.md](docs/Version-2.md).
 
 ## Lizenz

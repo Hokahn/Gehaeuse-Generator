@@ -223,3 +223,53 @@ tables_open: Tabellen-Ordner öffnen
 tables_reload: Neu laden
 online_library: Online-Bibliothek
 library_url: Adresse der Online-Bibliothek
+
+# ---- Version 1.1
+tab_laser: Laser
+laser_hint: "Wände (nur Rechteck) oder Deckel aus Platten (Acryl, Sperrholz) statt gedruckt. Wandplatten sitzen innen hinter einem gedruckten Rahmen und werden von Rippen und vom Deckel gehalten. Beim Export entsteht pro Platte eine SVG-Datei (1:1 in mm, rote Schnittlinien)."
+add_panel: Platte hinzufügen
+panel_material: Material
+panel_thickness: Plattendicke (mm)
+panel_kerf: Schnittbreite Laser (mm)
+panel_border: Rahmenbreite (mm)
+addons: Anbauteile
+add_addon: Anbauteil hinzufügen
+addon_kind: Art
+addon_feet: Füsse (gedruckt)
+addon_foot_recess: Mulden für Gummifüsse
+addon_magnets: Magnete
+addon_tripod: Stativgewinde 1/4"
+addon_handle: Griff
+addon_d: Durchmesser (mm)
+addon_h_feet: Höhe (mm)
+addon_h_foot_recess: Tiefe (mm)
+addon_h_magnets: Magnetdicke (mm)
+addon_inset: Abstand von der Ecke (mm)
+addon_length: Länge (mm)
+addon_hint_feet: Vier Füsse in den Ecken unter dem Boden.
+addon_hint_foot_recess: Vier flache Mulden im Boden für selbstklebende Gummifüsse. Die Tiefe wird so begrenzt, dass der Boden dick genug bleibt.
+addon_hint_magnets: Vier Taschen von unten für Scheibenmagnete (einkleben), innen mit Verstärkung.
+addon_hint_tripod: "Sechskantmutter 1/4\"-20 (SW 11.1) von innen einkleben, Loch nach unten für die Stativschraube."
+addon_hint_handle: Separates Teil, wird von innen mit zwei M3-Schrauben in Einschmelzmuttern im Griff festgeschraubt.
+photo_btn: Aus Foto messen
+photo_title: Masse aus einem Foto
+photo_hint: "Modul flach auf Millimeterpapier legen und von oben fotografieren. Das ganze Blatt muss auf dem Foto sein, gutes Licht, wenig Schatten. Das Programm erkennt das Raster, korrigiert die Perspektive und misst Umriss und Löcher. Danach kontrollierst du die Werte."
+photo_grid: Rasterweite
+photo_grid_auto: Automatisch erkennen
+photo_upload: Foto wählen
+photo_module: Modul aus Foto
+photo_source: "Aus Foto gemessen (Raster {grid} mm)"
+photo_height_note: "Höhe kann ein Foto von oben nicht messen – bitte von Hand eintragen."
+photo_check: "Kontrolle: Rot = erkannter Umriss, Blau = erkannte Löcher. Werte unten prüfen und korrigieren."
+photo_no_paper: Kein Blatt Papier gefunden. Das ganze Blatt muss auf dem Foto sein, vor dunklerem Hintergrund.
+photo_no_grid: Kein Raster erkannt. Rasterweite von Hand wählen oder ein schärferes Foto machen.
+photo_no_module: Kein Modul auf dem Papier erkannt.
+photo_unreadable: Die Bilddatei kann nicht gelesen werden.
+photo_warn_skew: Das Raster ist in X und Y unterschiedlich gross – Foto möglichst senkrecht von oben machen.
+photo_warn_resolution: Das Foto ist sehr klein – Masse werden ungenau.
+photo_warn_no_holes: Keine Löcher erkannt – bitte von Hand eintragen.
+err_laser_lid_snap: Ein Deckel aus einer Platte geht nur verschraubt oder als Schiebedeckel.
+err_laser_wall_rect: Wandplatten gibt es nur bei rechteckigen Gehäusen.
+err_laser_slide_front: Beim Schiebedeckel kann die vordere Wand keine Platte sein.
+check_cutout_frame: "{cutout}: liegt teilweise hinter dem Rahmen von {panel} – Rahmen schmaler machen oder Ausschnitt verschieben"
+check_recess_floor: "Mulden für Gummifüsse: Boden ({floor} mm) zu dünn – Boden dicker machen"
