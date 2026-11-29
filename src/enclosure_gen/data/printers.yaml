@@ -1,0 +1,8 @@
+# Druckerprofile: Bauraum X × Y × Z in mm. Eigene Drucker hier ergänzen
+# oder in der Oberfläche unter "Einstellungen → Eigener Drucker" eintragen.
+Bambu Lab A1:      [256, 256, 256]
+Bambu Lab A1 mini: [180, 180, 180]
+Bambu Lab P1S/X1C: [256, 256, 256]
+Prusa MK4:         [250, 210, 220]
+Prusa MINI:        [180, 180, 180]
+Creality Ender-3:  [220, 220, 250]

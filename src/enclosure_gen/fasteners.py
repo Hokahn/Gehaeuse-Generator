@@ -19,7 +19,8 @@ PIN_EXTRA = 1.0       # glue pin sticks out this far above the PCB
 
 @lru_cache
 def table() -> dict:
-    return yaml.safe_load(TABLE_PATH.read_text(encoding="utf-8"))
+    from .settings import table_path
+    return yaml.safe_load(table_path("fasteners.yaml").read_text(encoding="utf-8"))
 
 
 def insert_presets() -> list[str]:
