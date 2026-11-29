@@ -1,0 +1,31 @@
+_language_name: English
+app_title: Enclosure Generator
+language: Language
+project: Project
+enclosure: Enclosure
+wall: Wall thickness (mm)
+floor: Floor thickness (mm)
+lid: Lid thickness (mm)
+corner_radius: Corner radius (mm)
+clearance: Clearance (mm)
+wall_gap: Module to wall gap (mm)
+top_gap: Space above modules (mm)
+dome_wall: Wall around dome bore (mm)
+lid_mount: Lid fastening
+lid_thread: Lid thread
+insert_preset: Heat-set insert preset
+module: Module
+standoff: Height above floor (mm)
+mount: Module fastening
+mount_heat_insert: Heat-set insert
+mount_self_tapping: Self-tapping screw
+mount_hex_nut: Hex nut (glued)
+mount_glue_pin: Pin (glued with CA)
+mount_clip: Clip (coming)
+generate: Generate preview
+export: Export STL + STEP
+working: Calculating …
+exported: "Saved to: {path}"
+outer_size: "Outer size: {l} × {w} × {h} mm"
+show_lid: Show lid
+error: "Error: {msg}"

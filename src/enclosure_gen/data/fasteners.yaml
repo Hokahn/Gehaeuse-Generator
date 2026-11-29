@@ -1,0 +1,36 @@
+# Befestigungstabelle. Alle Masse in mm. Diese Datei darfst du anpassen.
+# Werte sind Richtwerte: Herstellerangaben deiner Einsätze haben Vorrang.
+
+# Einschmelzmuttern: Vorlagen (Presets). bore = Bohrungsdurchmesser, depth = Bohrungstiefe.
+# Eigene Vorlage: einen Block kopieren und umbenennen.
+heat_inserts:
+  Generisch:
+    M2:   {bore: 3.2, depth: 4.0}
+    M2.5: {bore: 3.6, depth: 4.5}
+    M3:   {bore: 4.0, depth: 5.7}
+    M4:   {bore: 5.6, depth: 8.1}
+  CORGI:
+    M2:   {bore: 3.3, depth: 3.6}
+    M3:   {bore: 3.9, depth: 5.5}
+    M3 kurz: {bore: 3.9, depth: 3.6}
+
+# Kernloch für selbstschneidende Schrauben in Kunststoff
+self_tapping:
+  M2:   {bore: 1.6}
+  M2.5: {bore: 2.0}
+  M3:   {bore: 2.5}
+  M4:   {bore: 3.3}
+
+# Sechskantmuttern (ISO 4032). af = Schlüsselweite, thickness = Mutterhöhe.
+hex_nuts:
+  M2:   {af: 4.0, thickness: 1.6}
+  M2.5: {af: 5.0, thickness: 2.0}
+  M3:   {af: 5.5, thickness: 2.4}
+  M4:   {af: 7.0, thickness: 3.2}
+
+# Durchgangsbohrung für die Schraube (mittel, ISO 273)
+clearance_holes:
+  M2:   2.4
+  M2.5: 2.9
+  M3:   3.4
+  M4:   4.5

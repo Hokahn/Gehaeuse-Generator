@@ -1,0 +1,31 @@
+_language_name: Deutsch
+app_title: Gehäuse-Generator
+language: Sprache
+project: Projekt
+enclosure: Gehäuse
+wall: Wandstärke (mm)
+floor: Bodenstärke (mm)
+lid: Deckelstärke (mm)
+corner_radius: Eckenradius (mm)
+clearance: Spiel (mm)
+wall_gap: Abstand Modul zur Wand (mm)
+top_gap: Luft über den Modulen (mm)
+dome_wall: Wand um Bohrung im Dome (mm)
+lid_mount: Befestigung Deckel
+lid_thread: Gewinde Deckel
+insert_preset: Vorlage Einschmelzmuttern
+module: Modul
+standoff: Höhe über dem Boden (mm)
+mount: Befestigung Modul
+mount_heat_insert: Einschmelzmutter
+mount_self_tapping: Selbstschneidende Schraube
+mount_hex_nut: Sechskantmutter (eingeklebt)
+mount_glue_pin: Noppen (mit Sekundenkleber)
+mount_clip: Klemme (folgt)
+generate: Vorschau erzeugen
+export: STL + STEP exportieren
+working: Wird berechnet …
+exported: "Gespeichert in: {path}"
+outer_size: "Aussenmass: {l} × {w} × {h} mm"
+show_lid: Deckel anzeigen
+error: "Fehler: {msg}"
