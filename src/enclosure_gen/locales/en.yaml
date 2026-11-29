@@ -1,33 +1,225 @@
 _language_name: English
 app_title: Enclosure Generator
 language: Language
-project: Project
-enclosure: Enclosure
+project_name: Project name
+new: New
+new_empty: Empty project
+new_project: New enclosure
+open: Open
+save: Save
+theme_light: Light
+theme_dark: Dark
+open_hint: Upload a project file (.yaml) or pick a saved project.
+open_upload: Choose project file
+open_recent: Saved projects
+
+tab_enclosure: Enclosure
+tab_modules: Modules
+tab_cutouts: Cutouts
+tab_vents: Vents
+tab_mounting: Mounting
+tab_checks: Checks
+tab_settings: Settings
+
+generate: Preview
+auto_place: Auto place
+export: Export
+auto_update: Update automatically
+show_lid: Lid
+show_modules: Modules
+drag_hint: "Mouse: left rotate, right pan, wheel zoom. Modules on the floor or lid can be dragged."
+working: Calculating …
+outer_size: "Outer size: {l} × {w} × {h} mm"
+checks_errors: "{n} check errors"
+checks_ok: Checks passed
+
+sec_shape: Shape and size
+shape: Enclosure shape
+shape_rect: Rectangle
+shape_circle: Circle
+shape_polygon: Polygon
+sides: Number of corners
+auto_size: Size automatically from the modules
+length: Outer length X (mm)
+width: Outer width Y (mm)
+diameter: Outer diameter (mm)
+across_flats: Outer width across flats (mm)
+auto_height: Height automatically
+height: Outer height incl. lid (mm)
+sec_walls: Walls
 wall: Wall thickness (mm)
 floor: Floor thickness (mm)
 lid: Lid thickness (mm)
 corner_radius: Corner radius (mm)
+sec_material: Material and gaps
+material: Material
 clearance: Clearance (mm)
 wall_gap: Module to wall gap (mm)
+port_gap: Gap on connector sides (mm)
 top_gap: Space above modules (mm)
 dome_wall: Wall around dome bore (mm)
+sec_lid: Lid
+lid_type: Lid type
+lid_screw: Screwed
+lid_snap: Snap fit
+lid_slide: Sliding lid
+lid_height: Lid height (0 = flat lid) (mm)
+lid_lip: Alignment lip height (mm)
 lid_mount: Lid fastening
 lid_thread: Lid thread
 insert_preset: Heat-set insert preset
-module: Module
-standoff: Height above floor (mm)
-mount: Module fastening
+
 mount_heat_insert: Heat-set insert
 mount_self_tapping: Self-tapping screw
 mount_hex_nut: Hex nut (glued)
-mount_glue_pin: Pin (glued with CA)
-mount_clip: Clip (coming)
-generate: Generate preview
-export: Export STL + STEP
-working: Calculating …
-exported: "Saved to: {path}"
-outer_size: "Outer size: {l} × {w} × {h} mm"
-show_lid: Show lid
+mount_glue_pin: Pins (glued with CA)
+mount_clip: Clips (snap)
+
+library: Module from the library
+add_module: Add
+new_module: New module
+import_cad: Import STEP/STL
+online_update: Load online library
+import_hint: Choose a STEP or STL file of a module. The board must lie flat. For STEP files the holes are detected automatically. Please check the values afterwards.
+no_modules: No modules yet. Pick a module from the library above.
+origin_library: Library
+origin_custom: Own
+origin_import: Imported
+origin_online: Online
+origin_photo: Photo
+verified: Dimensions checked against the official drawing
+not_verified: Dimensions not checked – please measure
+source: Source
+cad_download: 3D model
+surface: Mounting surface
+surface_floor: Floor
+surface_lid: Lid (hanging)
+surface_front: Front wall
+surface_back: Back wall
+surface_left: Left wall
+surface_right: Right wall
+surface_wall: Wall (angle)
+angle: Angle (0 = front, 90 = right)
+pos_along: Position along wall (mm)
+pos_height: Height of centre (mm)
+rotation: Rotation (°)
+standoff: Height above surface (mm)
+mount: Fastening
+thread: Thread
+thread_default: "Module default ({thread})"
+port_sides: "Sides with connectors to the outside:"
+side_-y: front
+side_+y: back
+side_-x: left
+side_+x: right
+side_top: top
+auto_cutouts: Create cutouts for these connectors automatically
+edit: Edit
+save_own: Save to "My modules"
+duplicate: Duplicate
+remove: Remove
+choose_module: Please choose a module first.
+saved_to: "Saved: {path}"
+module_editor: Edit module
+name: Name
+m_length: Length (mm)
+m_width: Width (mm)
+m_height: Total height (mm)
+m_pcb: PCB thickness (mm)
+m_hole_d: Hole diameter (mm)
+m_edge_free: Free edge (mm)
+m_holes: "Holes: one line per hole, x, y (from the lower left corner)"
+m_ports: "Connectors: name; side; position; height above PCB; template; overhang"
+m_ports_help: "Side: -y front, +y back, -x left, +x right, top. Templates: {templates}"
+apply: Apply
+apply_save: Apply and save
+cancel: Cancel
 error: "Error: {msg}"
-theme_light: Light
-theme_dark: Dark
+imported: "Import done: {n} holes detected. Please check the dimensions."
+online_loading: Loading online library …
+online_done: "{n} modules loaded from the online library."
+online_fail: "Online library not reachable: {msg}"
+
+face: Face
+face_front: Front wall
+face_back: Back wall
+face_left: Left wall
+face_right: Right wall
+face_wall: Wall (angle)
+face_lid: Lid
+face_floor: Floor
+cutouts_hint: "Position on walls: X = from the wall centre to the right (seen from outside), Y = height from the bottom edge. On lid and floor: X/Y as in the 3D view."
+add_cutout: Add cutout
+template: Template
+pos_x: X (mm)
+pos_y: Y (mm)
+cut_shape: Shape
+cshape_round: Round
+cshape_rect: Rectangular
+cshape_slot: Slot
+diameter_short: Diameter (mm)
+c_width: Width (mm)
+c_height: Height (mm)
+c_radius: Corner radius (mm)
+body_d: Part behind Ø (mm)
+body_depth: Part behind depth (mm)
+auto_cutouts_list: Automatic cutouts (from module connectors)
+
+vents_hint: Place an area (rectangle or circle) on a wall, the lid or the floor. Slots fill the area automatically.
+add_vent: Add vent
+area: Area
+area_rect: Rectangle
+area_circle: Circle
+slot_width: Slot width (mm)
+slot_angle: Slot angle (°)
+bar_width: Bar between slots (mm)
+
+wall_tabs: Wall mounting tabs
+din_rail: TS35 DIN rail holder
+attach_none: None
+attach_integrated: Integrated in the base
+attach_separate: Separate part (screwed)
+mounting_hint: "Separate part: the enclosure is screwed onto it from inside with two countersunk screws. An integrated DIN holder needs supports when printing."
+tab_screw_d: Wall screw hole (mm)
+bracket_mount: Fastening in the holder
+bracket_thread: Holder thread
+
+run_checks: Check now
+checks_none: Not checked yet. Checks also run automatically on export.
+check_watertight_ok: "{part}: closed solid (watertight)"
+check_watertight_fail: "{part}: not watertight or made of {n} pieces – the STL is broken"
+check_volume_ok: "{part}: fits the build volume ({size} mm)"
+check_volume_fail: "{part}: {size} mm does not fit the build volume {vol} mm"
+check_thin: "Too thin: {what} = {val} mm (at least {min} mm)"
+check_thin_ok: "No wall thinner than {min} mm"
+check_collision: "Collision: {a} with {b} ({v} mm³)"
+check_collision_ok: No collisions between modules, domes and cutouts
+check_outside: "{module} sticks out of the enclosure"
+check_no_port_data: "{module}: no connectors stored for side {side} – no cutout created"
+check_port_not_wall: "{module}: connector {port} does not face a wall – rotate the module"
+check_din_support: An integrated DIN holder needs supports when printing
+check_din_narrow: Enclosure is narrower than 40 mm – the DIN holder sticks out at the sides
+check_no_holes: "{module}: no mounting holes – choose fastening \"Clips\""
+check_unverified: "{module}: dimensions not checked against the official drawing – please measure"
+export_with_errors: The checks found errors. Export anyway?
+export_anyway: Export anyway
+exported: "Exported to: {path}"
+open_folder: Open folder
+
+err_slide_rect: Sliding lids are only available for rectangular enclosures.
+err_lid_mount: This fastening is not possible for the lid.
+err_wall_module_circle: "{module}: modules cannot be mounted on round walls."
+
+printer: Printer
+custom_printer: Custom printer
+build_volume: "Build volume: {v}"
+folders: Folders
+out_dir: Export
+proj_dir: Projects
+lib_dir: My modules
+tables: Tables
+tables_hint: Heat-set inserts, materials, printers and cutout templates are stored in YAML files you can edit. Press "Reload" afterwards.
+tables_open: Open tables folder
+tables_reload: Reload
+online_library: Online library
+library_url: Online library address
