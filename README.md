@@ -24,13 +24,12 @@ und **STEP** (für CAD-Programme). Du gibst die Module ein, das Programm baut da
 ### Variante A: fertige Version (am einfachsten)
 
 1. Auf der GitHub-Seite rechts auf **Releases** klicken.
-2. `Gehaeuse-Generator-Windows.zip` herunterladen.
-3. ZIP-Datei mit Rechtsklick → **Alle extrahieren** entpacken.
-4. Im entpackten Ordner doppelt auf **`Gehaeuse-Generator.exe`** klicken.
-   Windows zeigt beim ersten Mal eventuell „Der Computer wurde durch Windows geschützt“:
-   **Weitere Informationen → Trotzdem ausführen**.
-5. Der Browser öffnet sich mit dem Programm. Deine Dateien landen in
-   `Dokumente\Gehaeuse-Generator`.
+2. **`Gehaeuse-Generator.exe`** herunterladen.
+3. Doppelt auf die Datei klicken. Windows zeigt beim ersten Mal eventuell
+   „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**.
+4. Der Start dauert etwa 15 Sekunden (das Programm entpackt sich jedes Mal kurz).
+   Dann öffnet sich der Browser. Zum Beenden das schwarze Fenster schliessen.
+5. Deine Dateien landen in `Dokumente\Gehaeuse-Generator`.
 
 ### Variante B: aus dem Quellcode
 
@@ -192,7 +191,8 @@ powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1   # Windows-Ver
 
 Technik: Python 3.12, [build123d](https://github.com/gumyr/build123d) (OpenCascade) für die
 Volumenkörper und STEP, [NiceGUI](https://nicegui.io) für die Oberfläche, trimesh für die Prüfungen.
-Eine neue Version mit `.exe` entsteht automatisch, wenn auf GitHub ein Tag `v…` gesetzt wird.
+Neue Version veröffentlichen: `.exe` mit dem Build-Skript bauen, dann auf GitHub ein Release
+`vX.Y` mit `Gehaeuse-Generator.exe` anlegen. Die Tests laufen bei jedem Hochladen automatisch.
 
 | Datei | Inhalt |
 |---|---|
