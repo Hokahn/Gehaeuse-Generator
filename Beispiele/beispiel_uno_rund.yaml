@@ -1,0 +1,117 @@
+format_version: 1
+name: Beispiel Uno rund
+enclosure:
+  shape: circle
+  sides: 6
+  auto_size: false
+  length: 100.0
+  width: 70.0
+  diameter: 130.0
+  auto_height: true
+  height: 40.0
+  wall: 2.0
+  floor: 2.0
+  lid: 2.0
+  corner_radius: 3.0
+  material: PLA
+  clearance: 0.2
+  wall_gap: 2.0
+  port_gap: 0.5
+  top_gap: 2.0
+  dome_wall: 1.6
+  lid_type: screw
+  lid_height: 8.0
+  lid_mount: heat_insert
+  lid_thread: M3
+  lid_lip: 3.0
+  insert_preset: Generisch
+mounting:
+  wall_tabs: none
+  din_rail: none
+  tab_screw_d: 4.5
+  bracket_mount: hex_nut
+  bracket_thread: M3
+modules:
+- module:
+    name: Arduino Uno R3
+    length: 68.6
+    width: 53.3
+    height: 13.0
+    pcb_thickness: 1.6
+    hole_diameter: 3.2
+    thread: M3
+    holes:
+    - x: 14.0
+      y: 2.5
+    - x: 15.3
+      y: 50.7
+    - x: 66.1
+      y: 7.6
+    - x: 66.1
+      y: 35.5
+    ports:
+    - name: USB-B
+      side: -x
+      a: 37.8
+      b: 5.5
+      template: USB-B
+      w: 0.0
+      h: 0.0
+      overhang: 6.2
+    - name: DC-Buchse
+      side: -x
+      a: 7.8
+      b: 5.5
+      template: DC-Buchse Platine
+      w: 0.0
+      h: 0.0
+      overhang: 1.8
+    edge_free: 1.0
+    default_mount: null
+    notes: Werte aus der Arduino-Zeichnung übernommen, nicht maschinell geprüft. Bitte
+      nachmessen.
+    source: https://docs.arduino.cc/hardware/uno-rev3 (CAD-Dateien / Datenblatt A000066)
+    verified: false
+    cad_url: https://docs.arduino.cc/hardware/uno-rev3
+    model_file: ''
+    origin: library
+  surface: floor
+  x: -8.0
+  y: 0.0
+  angle: 0.0
+  rotation: 0.0
+  standoff: 5.0
+  mount: glue_pin
+  thread: null
+  port_sides: []
+  auto_cutouts: true
+cutouts:
+- face: wall
+  angle: 90.0
+  x: 0.0
+  y: 14.0
+  shape: round
+  w: 10.0
+  h: 5.0
+  d: 8.0
+  r: 0.0
+  rotation: 0.0
+  template: DC-Buchse Einbau
+  body_d: 11.0
+  body_depth: 15.0
+  label: ''
+- face: wall
+  angle: 0.0
+  x: 0.0
+  y: 14.0
+  shape: round
+  w: 10.0
+  h: 5.0
+  d: 6.4
+  r: 0.0
+  rotation: 0.0
+  template: Kippschalter 6 mm
+  body_d: 14.0
+  body_depth: 16.0
+  label: ''
+vents: []
