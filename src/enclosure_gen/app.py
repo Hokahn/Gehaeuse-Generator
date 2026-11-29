@@ -891,8 +891,22 @@ def free_port(start: int = 8770) -> int:
     raise RuntimeError("no free port")
 
 
+def selftest() -> int:
+    """Checks the bundled libraries (used to test the .exe): photo measurement + one enclosure."""
+    from .photo import measure, synthetic_photo
+    r = measure(synthetic_photo())
+    print(f"photo: {r.length} x {r.width} mm, {len(r.holes)} holes", flush=True)
+    res = build(EXAMPLES["Beispiel Laser-Front"]())
+    print(f"enclosure: parts={list(res.parts)} panels={list(res.panels)}", flush=True)
+    ok = abs(r.length - 65) < 1.5 and len(r.holes) == 4 and res.panels
+    print("SELFTEST OK" if ok else "SELFTEST FAILED", flush=True)
+    return 0 if ok else 1
+
+
 def main() -> None:
-    port = int(os.environ.get("ENCLOSURE_PORT", 0)) or free_port()
+    if os.environ.get("ENCLOSURE_SELFTEST") == "1":
+        raise SystemExit(selftest())
+    port =int(os.environ.get("ENCLOSURE_PORT", 0)) or free_port()
     print(f"Gehäuse-Generator: http://127.0.0.1:{port}", flush=True)
     # host 127.0.0.1: only reachable from this PC, not from the network
     ui.run(title="Gehäuse-Generator", reload=False, host="127.0.0.1", port=port, favicon="📦",
