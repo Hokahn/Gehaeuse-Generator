@@ -37,12 +37,22 @@ def index() -> None:
     project: Project = state["project"]
     e = project.enclosure
     ui.page_title(t("app_title"))
-    ui.query("body").style("background-color: white")
+    dark = app.storage.general.get("theme", "light") == "dark"
+    ui.dark_mode(dark)
+    ui.query("body").style(f"background-color: {'#121212' if dark else 'white'}")
+
+    def set_theme(value: str) -> None:
+        app.storage.general["theme"] = value
+        ui.navigate.reload()
 
     with ui.header().classes("items-center justify-between"):
         ui.label(t("app_title")).classes("text-h6")
-        ui.select(i18n.available_languages(), value=i18n.get_language(), label=t("language"),
-                  on_change=lambda ev: (i18n.set_language(ev.value), ui.navigate.reload())).classes("w-40 bg-white rounded")
+        with ui.row().classes("items-center"):
+            ui.toggle({"light": t("theme_light"), "dark": t("theme_dark")}, value="dark" if dark else "light",
+                      on_change=lambda ev: set_theme(ev.value)).props("dense")
+            ui.select(i18n.available_languages(), value=i18n.get_language(), label=t("language"),
+                      on_change=lambda ev: (i18n.set_language(ev.value), ui.navigate.reload())
+                      ).classes("w-40 rounded").props("dense filled" + (" dark" if dark else " bg-color=white"))
 
     with ui.row().classes("w-full no-wrap"):
         with ui.column().classes("w-96"):
@@ -70,7 +80,8 @@ def index() -> None:
             show_lid = ui.checkbox(t("show_lid"), value=True)
 
         with ui.column().classes("grow"):
-            scene = ui.scene(height=700, grid=(400, 40)).classes("w-full")
+            scene = ui.scene(height=700, grid=(400, 40),
+                             background_color="#2b2b2b" if dark else "#eeeeee").classes("w-full")
 
     def draw(files: dict[str, Path]) -> None:
         scene.clear()
@@ -132,7 +143,7 @@ def main() -> None:
     port = int(os.environ.get("ENCLOSURE_PORT", 0)) or free_port()
     print(f"Gehäuse-Generator: http://127.0.0.1:{port}", flush=True)
     # host 127.0.0.1: only reachable from this PC, not from the network
-    ui.run(title="Gehäuse-Generator", reload=False, host="127.0.0.1", port=port, dark=False,
+    ui.run(title="Gehäuse-Generator", reload=False, host="127.0.0.1", port=port,
            show=os.environ.get("ENCLOSURE_NO_BROWSER") != "1")
 
 

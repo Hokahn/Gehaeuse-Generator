@@ -29,3 +29,5 @@ exported: "Gespeichert in: {path}"
 outer_size: "Aussenmass: {l} × {w} × {h} mm"
 show_lid: Deckel anzeigen
 error: "Fehler: {msg}"
+theme_light: Hell
+theme_dark: Dunkel
