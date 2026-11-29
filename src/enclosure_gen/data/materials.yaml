@@ -1,0 +1,10 @@
+# Materialprofile. Werte in mm bzw. Prozent. Diese Datei darfst du anpassen oder erweitern.
+# clearance:   Spiel zwischen zwei gedruckten Teilen (Deckel, Schiebedeckel)
+# min_wall:    dünnste erlaubte Wand (Prüfung vor dem Export)
+# snap_strain: erlaubte Dehnung für Schnapphaken (0.02 = 2 %), bestimmt die Hakengrösse
+PLA:  {clearance: 0.20, min_wall: 1.2, snap_strain: 0.020}
+PETG: {clearance: 0.25, min_wall: 1.2, snap_strain: 0.035}
+ABS:  {clearance: 0.30, min_wall: 1.2, snap_strain: 0.040}
+ASA:  {clearance: 0.30, min_wall: 1.2, snap_strain: 0.040}
+PC:   {clearance: 0.30, min_wall: 1.2, snap_strain: 0.040}
+TPU:  {clearance: 0.30, min_wall: 1.6, snap_strain: 0.200}

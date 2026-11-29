@@ -1,0 +1,28 @@
+# Vorlagen für Ausschnitte. Masse in mm (Richtwerte – bei Bedarf anpassen).
+# shape: round (d), rect (w × h, r = Eckenradius), slot (w × h, Langloch)
+# body: Platzbedarf hinter der Wand (Zylinder d × depth), für die Kollisionsprüfung. Fehlt bei Buchsen auf Platinen.
+USB-C:             {shape: slot,  w: 9.6,  h: 3.8}
+Micro-USB:         {shape: rect,  w: 8.6,  h: 3.6, r: 0.6}
+Mini-USB:          {shape: rect,  w: 8.6,  h: 4.6, r: 0.6}
+USB-A:             {shape: rect,  w: 13.8, h: 6.2, r: 0.5}
+USB-A doppelt:     {shape: rect,  w: 14.6, h: 16.4, r: 0.5}
+USB-B:             {shape: rect,  w: 12.6, h: 11.4, r: 0.5}
+HDMI:              {shape: rect,  w: 15.8, h: 6.6, r: 0.5}
+Micro-HDMI:        {shape: rect,  w: 7.8,  h: 4.2, r: 0.5}
+Mini-HDMI:         {shape: rect,  w: 11.6, h: 4.2, r: 0.5}
+Ethernet RJ45:     {shape: rect,  w: 16.4, h: 13.9, r: 0.5}
+Klinke 3.5 mm:     {shape: round, d: 6.5}
+DC-Buchse Platine: {shape: rect,  w: 9.6,  h: 11.4, r: 0.5}
+DC-Buchse Einbau:  {shape: round, d: 8.0,  body: {d: 11.0, depth: 15.0}}
+Taster 6 mm:       {shape: round, d: 4.0}
+Taster 12 mm:      {shape: round, d: 12.2, body: {d: 14.0, depth: 18.0}}
+Taster 16 mm:      {shape: round, d: 16.2, body: {d: 18.0, depth: 25.0}}
+Drehgeber EC11:    {shape: round, d: 7.2,  body: {d: 13.0, depth: 12.0}}
+Kippschalter 6 mm: {shape: round, d: 6.4,  body: {d: 14.0, depth: 16.0}}
+Kippschalter 12 mm: {shape: round, d: 12.2, body: {d: 16.0, depth: 25.0}}
+LED 3 mm:          {shape: round, d: 3.1}
+LED 5 mm:          {shape: round, d: 5.1}
+Kabelverschraubung PG7:  {shape: round, d: 12.7, body: {d: 19.0, depth: 10.0}}
+Kabelverschraubung PG9:  {shape: round, d: 15.4, body: {d: 23.0, depth: 10.0}}
+Kabelverschraubung M12:  {shape: round, d: 12.2, body: {d: 18.0, depth: 10.0}}
+Kabelverschraubung M16:  {shape: round, d: 16.2, body: {d: 22.0, depth: 10.0}}
