@@ -10,6 +10,9 @@ uv run pyinstaller --noconfirm --clean --onedir --name "Gehaeuse-Generator" `
     --collect-all build123d `
     --collect-all OCP `
     --collect-all trimesh `
+    --collect-all lib3mf `
+    --collect-all ocp_gordon `
+    --collect-all ocpsvg `
     --collect-data enclosure_gen `
     --exclude-module vtkmodules --exclude-module vtk `
     --exclude-module matplotlib --exclude-module tkinter `
