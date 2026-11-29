@@ -29,3 +29,5 @@ exported: "Saved to: {path}"
 outer_size: "Outer size: {l} × {w} × {h} mm"
 show_lid: Show lid
 error: "Error: {msg}"
+theme_light: Light
+theme_dark: Dark
