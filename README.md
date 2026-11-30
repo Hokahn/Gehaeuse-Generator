@@ -1,4 +1,67 @@
-# Gehäuse-Generator
+# Enclosure Generator – 3D-printable enclosures for Raspberry Pi, Arduino and ESP32 (STL + STEP)
+
+**A free, parametric enclosure generator for maker electronics.** Enter your boards, and the program builds a printable case around them: bottom and lid as **STL** for your slicer and as **STEP** for CAD. Choose the board from a library (Raspberry Pi, Arduino, ESP32), shape the case, place cutouts and vents, and check the result before you export. It runs on your own PC in the browser, no account needed.
+
+![Enclosure Generator: a Raspberry Pi 5 and Pico in a snap-fit case, with the settings on the left and the 3D preview on the right](docs/img/enclosure-generator.jpg)
+
+## What you can do
+
+- **Library modules:** Raspberry Pi 3B / 4B / 5 / Zero 2 W / Pico, Arduino Uno / Nano, ESP32 DevKitC. Add your own modules, import STEP/STL files, or load more boards from the online library.
+- **Case shapes:** rectangle, circle or polygon, with automatic or fixed size.
+- **Lids:** screwed, snap-fit hooks or sliding lid, flat or as a tray.
+- **Fastening per part:** heat-set insert, self-tapping screw, hex nut (glued), pegs (with super glue) or clips.
+- **Cutouts:** round, rectangular or slot-shaped, with templates for USB-C, HDMI, buttons, cable glands and more. They can be placed automatically at the connectors of your boards.
+- **Vents:** pick an area, slot width and angle; the slots fill the area.
+- **Placement:** automatic, then move modules with the mouse in the 3D view.
+- **Mounting:** wall tabs and DIN rail (TS35) holders, moulded on or as a separate part.
+- **Checks before export:** watertight, fits your printer, no walls that are too thin, no collisions.
+- **New in 1.1:** walls and lids from acrylic or wood as **SVG files for the laser cutter**, accessories (feet, recesses for rubber feet, magnets, tripod thread, handle), and **measuring a module from a photo** on millimetre paper.
+- **Languages and look:** English and German, light and dark mode.
+
+![Four examples: a rectangular case with vents, a hexagonal case with wall tabs, a round case and a laser-cut acrylic case with a handle](docs/img/shapes.jpg)
+
+### Laser-cut panels
+
+Make the walls or the lid from acrylic or plywood. The program exports one SVG per panel (1:1 in millimetres, red cut lines, with a laser-kerf setting), and the printed frame holds the panels in place.
+
+![The Laser tab: a front wall and a lid in 3 mm acrylic, shown in the 3D preview](docs/img/laser-panels.jpg)
+
+## Download and install (Windows)
+
+1. Open **[Releases](../../releases/latest)** and download **`Gehaeuse-Generator.exe`**.
+2. Double-click it. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the file is not signed).
+3. Wait about 15 seconds; your browser opens with the program. Close the black window to quit.
+4. Your files are saved in `Documents\Gehaeuse-Generator`.
+
+**From source:** download the ZIP (or clone the repo) and double-click `Start.bat`. On the first start it installs *uv*, Python and all packages automatically, which takes a few minutes. It needs Python 3.11 or 3.12, which `uv` fetches for you.
+
+The program runs only on your PC (address `127.0.0.1`) and sends no data away. Only the button *Load online library* downloads module data from GitHub.
+
+## Frequently asked questions
+
+**Is there a free enclosure generator for the Raspberry Pi, Arduino and ESP32?**
+Yes, this one. It is open source under the MIT license.
+
+**Which file formats does it export?**
+STL for slicers and STEP for CAD programs, plus SVG for laser-cut panels.
+
+**Can I use a board that is not in the library?**
+Yes. Enter its size, holes and connectors, import a STEP/STL model, or measure it from a photo on millimetre paper.
+
+**Does it work offline?**
+Yes. Everything is computed on your PC. Only the optional online library needs the internet.
+
+**What do the checks before export tell me?**
+They test that each part is a closed 3D model ("watertight" for the slicer, not a promise that the case is waterproof), that it fits your printer, that no wall is too thin and that modules, domes and cutouts do not collide.
+
+**What is it built with?**
+Python with [build123d](https://github.com/gumyr/build123d) for the 3D models and [NiceGUI](https://nicegui.io) for the browser interface.
+
+---
+
+## Deutsche Anleitung
+
+### Gehäuse-Generator
 
 Erzeugt druckbare Gehäuse für Elektronikmodule – Unterteil und Deckel als **STL** (für den Slicer)
 und **STEP** (für CAD-Programme). Du gibst die Module ein, das Programm baut das Gehäuse darum.
