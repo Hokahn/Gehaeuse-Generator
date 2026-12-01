@@ -63,243 +63,166 @@ They test that each part is a closed 3D model. This is what "watertight" means f
 
 Python with [build123d](https://github.com/gumyr/build123d) for the 3D models and [NiceGUI](https://nicegui.io) for the browser interface.
 
-## Deutsche Anleitung
+## How to use it
 
-Die ausführliche Anleitung auf Deutsch steht unten.
+The settings are in tabs on the left. The 3D preview is on the right. The program recalculates after every change, about one second later. You can switch this off with Auto update.
 
----
+In the 3D preview, drag with the left mouse button to rotate, with the right button to move, and use the wheel to zoom. Drag modules on the floor or the lid to a new place. Blue is the case, light blue and transparent is the lid, and green are the modules.
 
-## Installation unter Windows
+### 1. Modules tab
 
-### Variante A: fertige Version (am einfachsten)
+1. Choose a module from the library and click +. A check mark means the dimensions match the official drawing. A question mark means you should measure the real board.
+2. Set these values for each module:
+   - Mounting surface: floor, lid (hanging) or a wall.
+   - X and Y: the position of the module centre. On walls, X runs along the wall and Y is the height.
+   - Rotation in degrees, and height above the surface (from the floor to the underside of the board).
+   - Fastening and thread.
+   - Connector sides to the outside: tick the sides that face out of the case (front, back, left, right, top, relative to the module). The program cuts matching openings and moves this side to the wall when it places the module.
+3. To add a new module, enter its own dimensions (length, width, height, holes, connectors). Click Apply and save. The module goes to My modules and stays in the list.
+4. To import a STEP or STL file, load the 3D model of a board, for example from the maker. The board must lie flat. The program finds the holes in STEP files by itself. The editor opens so you can check the result.
+5. Load online library fetches new modules from the GitHub project.
 
-1. Auf der GitHub-Seite rechts auf Releases klicken.
-2. `Gehaeuse-Generator.exe` herunterladen.
-3. Doppelt auf die Datei klicken. Windows zeigt beim ersten Mal eventuell
-   „Der Computer wurde durch Windows geschützt“: Klicke auf „Weitere Informationen“, dann auf „Trotzdem ausführen“.
-4. Der Start dauert etwa 15 Sekunden (das Programm entpackt sich jedes Mal kurz).
-   Dann öffnet sich der Browser. Zum Beenden das schwarze Fenster schliessen.
-5. Deine Dateien landen in `Dokumente\Gehaeuse-Generator`.
+The button Place automatically (above the preview) arranges all modules on the floor. Modules with connector sides go to the walls and the others go to the middle. Then you can move them.
 
-### Variante B: aus dem Quellcode
+### 2. Case tab
 
-1. Auf der GitHub-Seite auf den grünen Knopf Code, dann Download ZIP klicken und entpacken
-   (oder mit Git klonen).
-2. Im Ordner doppelt auf `Start.bat` klicken.
-3. Beim ersten Start wird automatisch das Werkzeug uv installiert und damit Python und alle
-   Pakete heruntergeladen. Das dauert einige Minuten und braucht Internet. Danach geht der Start
-   in wenigen Sekunden.
-4. Der Browser öffnet sich. Zum Beenden das schwarze Fenster schliessen.
+- Shape: rectangle, circle or polygon (you choose the number of corners).
+- Size: automatic, or fixed (length and width, or the outer diameter).
+- Height: automatic, or fixed.
+- Wall thickness, floor thickness, lid thickness and corner radius.
+- Material: sets the matching tolerance (PLA 0.2 mm, PETG 0.25 mm, ABS and ASA 0.3 mm). It also sets how far snap-fit hooks may bend.
+- Gaps: between module and wall, at connector sides, and above the modules.
+- Lid type: screwed, snap-fit hooks or sliding lid (rectangle only). Lid height 0 makes a flat lid. A larger value makes the lid a shallow tray.
+- Heat-set insert preset: Generic or CORGI (your values from the old project).
 
-> Das Programm läuft nur auf deinem PC (Adresse `127.0.0.1`). Es ist aus dem Netzwerk nicht
-> erreichbar und schickt keine Daten weg. Nur der Knopf „Online-Bibliothek laden“ lädt
-> Moduldaten von GitHub herunter.
+### 3. Cutouts tab
 
----
+1. Click Add cutout.
+2. Choose the surface (wall, lid or floor), the position and the shape. You can also choose a template: USB-C, Micro-USB, USB-A, HDMI, Ethernet, DC jack, button, rotary encoder, toggle switch, LED, cable gland and more.
+3. Templates with a part behind them (for example a button) add the space this part needs.
 
-## Bedienung
+The check reports a collision with a module. On walls, X runs from the wall centre to the right (seen from outside), and Y is the height from the lower edge of the case. On the lid and the floor, X and Y match the preview.
 
-Links sind die Einstellungen in Registern, rechts die 3D-Vorschau. Jede Änderung wird nach etwa
-einer Sekunde neu berechnet (abschaltbar mit „Automatisch aktualisieren“).
+### 4. Vents tab
 
-3D-Vorschau: linke Maustaste drehen, rechte Maustaste verschieben, Mausrad zoomen.
-Module am Boden oder am Deckel kannst du mit der Maus an eine neue Stelle ziehen.
-Blau = Gehäuse, hellblau durchsichtig = Deckel, grün = Module.
+Place an area (rectangle or circle) on a wall, the lid or the floor. Then choose the slot width, the slot angle (0 degrees is horizontal) and the web between the slots. The slots fill the area by themselves.
 
-### 1. Register „Module“
+### 5. Mounting tab
 
-1. Oben ein Modul aus der Bibliothek wählen und auf + klicken.
-   Ein Haken-Symbol bedeutet: Masse mit der offiziellen Zeichnung geprüft.
-   Ein Fragezeichen bedeutet: bitte am echten Board nachmessen.
-2. Pro Modul einstellen:
-   - Montagefläche: Boden, Deckel (hängend) oder eine Wand
-   - X / Y: Position der Modulmitte (auf Wänden: entlang der Wand und Höhe)
-   - Drehung in Grad, Höhe über Fläche (Abstand von Boden zu Platinen-Unterseite)
-   - Befestigung und Gewinde
-   - Seiten mit Anschlüssen nach aussen: Hake an, welche Seiten aus dem Gehäuse schauen
-     sollen (vorne, hinten, links, rechts, oben, bezogen auf das Modul). Das Programm macht dort
-     automatisch passende Ausschnitte und die automatische Platzierung schiebt diese Seite an die Wand.
-3. Neues Modul: eigene Masse eintragen (Länge, Breite, Höhe, Löcher, Anschlüsse).
-   Mit „Übernehmen und speichern“ landet es in „Meine Module“ und steht künftig in der Liste.
-4. STEP/STL importieren: 3D-Modell eines Boards laden (z. B. Vom Hersteller).
-   Die Platine muss flach liegen. Bei STEP-Dateien erkennt das Programm die Löcher selbst.
-   Danach öffnet sich der Editor zum Kontrollieren.
-5. Online-Bibliothek laden: holt neue Module aus dem GitHub-Projekt.
+- Wall tabs: moulded on (two tabs on the floor) or as a separate wall bracket.
+- DIN rail TS35: a separate bracket (recommended, prints without supports) or moulded on.
+- For separate parts, two countersunk screws hold the case to the bracket from inside. The bracket takes a hex nut, a heat-set insert or a self-tapping screw.
 
-Automatisch platzieren (Knopf über der Vorschau) ordnet alle Module am Boden an:
-Module mit Anschluss-Seiten an die Wände, die anderen in die Mitte. Danach kannst du sie verschieben.
+Accessories at the bottom of the tab:
+- Feet: four printed feet under the floor.
+- Recesses for rubber feet: flat recesses for self-adhesive rubber feet.
+- Magnets: pockets from below for disc magnets (glue them in), for example for metal cabinets.
+- Tripod thread 1/4 inch: glue a 1/4-20 hex nut in from inside. The case then fits any photo tripod.
+- Handle: a separate part, screwed on from inside with two M3 screws.
 
-### 2. Register „Gehäuse“
+### 6. Laser tab (new in version 1.1)
 
-- Form: Rechteck, Kreis oder Vieleck (Anzahl Ecken wählbar)
-- Grösse automatisch, oder fest: Länge/Breite bzw. Durchmesser aussen
-- Höhe automatisch, oder fest
-- Wandstärke, Bodenstärke, Deckelstärke, Eckenradius
-- Material: setzt das passende Spiel (PLA 0.2 mm, PETG 0.25 mm, ABS/ASA 0.3 mm) und bestimmt,
-  wie stark Schnapphaken federn dürfen
-- Abstände: zwischen Modul und Wand, an Anschluss-Seiten, über den Modulen
-- Deckelart: verschraubt, Schnapphaken oder Schiebedeckel (nur Rechteck).
-  Deckelhöhe 0 = flacher Deckel, mehr = Deckel als flache Wanne.
-- Vorlage Einschmelzmuttern: „Generisch“ oder „CORGI“ (deine Werte aus dem alten Projekt)
+You can make the walls (of rectangular cases) or the lid from a sheet of acrylic or plywood instead of printing them.
 
-### 3. Register „Ausschnitte“
+1. Click Add panel.
+2. Enter the surface, the material, the sheet thickness and the kerf of your laser (typically 0.1 to 0.2 mm).
 
-„Ausschnitt hinzufügen“, dann Fläche (Wand, Deckel, Boden), Position und Form wählen, oder eine
-Vorlage (USB-C, Micro-USB, USB-A, HDMI, Ethernet, DC-Buchse, Taster, Drehgeber, Kippschalter, LED,
-Kabelverschraubung …). Vorlagen mit Bauteil dahinter (z. B. Taster) tragen dessen Platzbedarf ein.
-die Prüfung meldet, wenn es mit einem Modul kollidiert.
+- A wall panel turns the printed wall into a frame (you set the frame width). The panel sits inside behind the frame. Ribs on the floor and the sides hold it, and the lid holds it at the top. Push the panel in from above before you close the lid.
+- A lid panel makes the whole lid a sheet with the screw holes.
+- Cutouts and vents on this surface go into the panel.
+- The export makes one SVG file per panel, 1:1 in millimetres, with red hairlines. The kerf is already included (the outer contour is a little larger, the holes are a little smaller). Open the SVG in your laser software (for example LightBurn) and set the red lines to cut.
 
-Koordinaten auf Wänden: X = von der Wandmitte nach rechts (von aussen gesehen),
-Y = Höhe ab Unterkante des Gehäuses. Auf Deckel und Boden: X/Y wie in der Vorschau.
+### 7. Measure from a photo (new in version 1.1)
 
-### 4. Register „Lüftung“
+1. Put the module flat on millimetre paper. The whole sheet must be in the photo. Use a darker table, good light and little shadow.
+2. Take the photo from straight above.
+3. In the Modules tab, click Measure from photo and choose the photo. The program detects the grid size by itself. You can also choose 1, 2, 5 or 10 mm by hand.
+4. The program finds the sheet, corrects the perspective, finds the grid and measures the outline and the holes.
+5. The module editor opens with a check image. Red is the detected outline and blue are the detected holes. Check the values and correct them. A photo from above can't measure the height, so enter it by hand. Click Apply to put the module in the case.
 
-Fläche (Rechteck oder Kreis) auf eine Wand, den Deckel oder den Boden setzen, dann
-Schlitzbreite, Schlitzwinkel (0° = waagrecht) und Steg zwischen den Schlitzen wählen.
-Die Schlitze füllen die Fläche automatisch.
+The accuracy is about plus or minus 1 mm. For holes that must fit exactly, measure with a caliper.
 
-### 5. Register „Montage“
+### 8. Check tab
 
-- Wandlaschen: angeformt (zwei Laschen am Boden) oder als separater Wandhalter
-- Hutschiene TS35: separater Halter (empfohlen, druckt ohne Stützen) oder angeformt
-- Bei separaten Teilen wird das Gehäuse von innen mit zwei Senkkopfschrauben auf den Halter
-  geschraubt. Im Halter: Sechskantmutter, Einschmelzmutter oder selbstschneidend.
+The check tests that all parts are closed (watertight), that they fit the build volume of your printer, that no wall is thinner than 1.2 mm and that nothing collides. It runs automatically at export. Green means fine, yellow is a hint and red is an error.
 
-Anbauteile (unten im Register „Montage“):
-- Füsse: vier gedruckte Füsse unter dem Boden
-- Mulden für Gummifüsse: flache Vertiefungen für selbstklebende Gummifüsse
-- Magnete: Taschen von unten für Scheibenmagnete (einkleben), z. B. Für Metallschränke
-- Stativgewinde 1/4": Sechskantmutter 1/4"-20 von innen einkleben, das Gehäuse passt auf jedes Fotostativ
-- Griff: separates Teil, wird von innen mit zwei M3-Schrauben festgeschraubt
+### 9. Settings tab
 
-### 6. Register „Laser“ (neu in 1.1)
+- Printer: the Bambu Lab A1 is preset. Choose another printer, or Custom printer with its build volume.
+- Folders for export, projects and your own modules.
+- Tables: heat-set inserts, materials, printers and cutout templates are YAML text files. Click Open tables folder, change a file with an editor, save it, and click Reload.
 
-Wände (bei rechteckigen Gehäusen) oder den Deckel aus einer Platte (Acryl, Sperrholz) machen statt drucken.
-„Platte hinzufügen“, dann Fläche, Material, Plattendicke und Schnittbreite des Lasers
-(typisch 0.1-0.2 mm) eintragen.
+### Save and open a project
 
-- Wandplatte: Die gedruckte Wand wird zum Rahmen (Rahmenbreite einstellbar). Die Platte sitzt innen
-  hinter dem Rahmen, Rippen am Boden und an den Seiten halten sie, der Deckel hält sie oben.
-  Einbauen: Platte vor dem Schliessen des Deckels von oben einschieben.
-- Deckelplatte: Der ganze Deckel ist eine Platte mit den Schraubenlöchern.
-- Ausschnitte und Lüftung auf dieser Fläche kommen automatisch in die Platte.
-- Beim Export entsteht pro Platte eine SVG-Datei im Massstab 1:1 in Millimetern mit roten
-  Haarlinien. Die Schnittbreite ist schon eingerechnet (Aussenkontur etwas grösser, Löcher etwas kleiner).
-  In der Laser-Software (z. B. LightBurn) die SVG öffnen und rote Linien auf „Schneiden“ stellen.
+- Save (top) writes a project file (`.yaml`) to the Projects folder.
+- Open loads a project file. All settings come back.
+- New starts an empty project or one of the examples.
 
-### 7. Messen aus einem Foto (neu in 1.1)
+### Export and print
 
-1. Modul flach auf Millimeterpapier legen. Das ganze Blatt muss aufs Foto, am besten auf einem
-   dunkleren Tisch, mit gutem Licht und wenig Schatten.
-2. Möglichst gerade von oben fotografieren.
-3. Im Register „Module“ auf Aus Foto messen klicken und das Foto wählen.
-   Die Rasterweite erkennt das Programm selbst (oder von Hand 1/2/5/10 mm wählen).
-4. Das Programm erkennt das Blatt, korrigiert die Perspektive, findet das Raster und misst
-   Umriss und Löcher.
-5. Es öffnet sich der Modul-Editor mit einem Kontrollbild: Rot = erkannter Umriss,
-   Blau = erkannte Löcher. Werte prüfen und korrigieren. Die Höhe kann ein Foto von oben nicht
-   messen, bitte von Hand eintragen. Mit „Übernehmen“ kommt das Modul ins Gehäuse.
+1. Click Export. The files go to `Ausgabe\<project name>`:
+   - `..._Unterteil.stl` and `.step` (bottom), `..._Deckel.stl` and `.step` (lid), and maybe a wall bracket and a DIN rail bracket.
+   - `..._Baugruppe.step`: everything assembled with the modules, to check in CAD.
+   - The project file.
+2. Open the STL files in Bambu Studio. They already lie correctly on the build plate (the lid is turned over). You normally need no supports.
+3. After printing, press the heat-set inserts in straight with a soldering iron (about 220 °C for PLA).
 
-Genauigkeit: etwa ±1 mm. Für Löcher, die genau passen müssen, lieber mit der Schieblehre nachmessen.
+## Example projects
 
-### 8. Register „Prüfung“
+Open them with New, or find them in the folder `Beispiele`.
 
-Prüft, ob alle Teile geschlossen (wasserdicht) sind, in den Bauraum deines Druckers passen,
-keine Wand dünner als 1.2 mm ist und nichts kollidiert. Die Prüfung läuft beim Export automatisch.
-Grün = in Ordnung, gelb = Hinweis, rot = Fehler.
-
-### 9. Register „Einstellungen“
-
-- Drucker: Bambu Lab A1 ist voreingestellt. Andere Drucker wählen oder „Eigener Drucker“ mit Bauraum.
-- Ordner für Export, Projekte und eigene Module
-- Tabellen: Einschmelzmuttern, Materialien, Drucker und Ausschnitt-Vorlagen sind YAML-Textdateien.
-  „Tabellen-Ordner öffnen“, Datei mit dem Editor ändern, speichern, „Neu laden“.
-
-### Projekt speichern und öffnen
-
-- Speichern (oben) legt eine Projektdatei (`.yaml`) im Ordner „Projekte“ ab.
-- Öffnen lädt eine Projektdatei wieder, alle Einstellungen sind wieder da.
-- Neu startet ein leeres Projekt oder eines der Beispiele.
-
-### Exportieren und drucken
-
-1. Exportieren klicken. Die Dateien landen in `Ausgabe\<Projektname>`:
-   - `…_Unterteil.stl/.step`, `…_Deckel.stl/.step`, evtl. `…_Wandhalter`, `…_Hutschienenhalter`
-   - `…_Baugruppe.step`, alles zusammengebaut mit Modulen, zum Kontrollieren im CAD
-   - die Projektdatei
-2. STL-Dateien in Bambu Studio öffnen. Sie liegen schon richtig auf dem Druckbett
-   (Deckel umgedreht). Stützen sind normalerweise nicht nötig.
-3. Einschmelzmuttern nach dem Druck mit dem Lötkolben (ca. 220 °C bei PLA) gerade eindrücken.
-
----
-
-## Beispielprojekte
-
-Über Neu oder im Ordner `Beispiele`:
-
-| Beispiel | Zeigt |
+| Example | What it shows |
 |---|---|
-| Beispiel Pi 4 | einfache Box, verschraubter Deckel, Einschmelzmuttern |
-| Beispiel Pi 5 und Pico | Anschlüsse nach aussen, automatisch platziert, Schnapphaken, runde Lüftung im Deckel |
-| Beispiel ESP32 Sechseck | Vieleck, Klemmen statt Schrauben, Kabelverschraubung, Taster, LED, Wandlaschen |
-| Beispiel Zero Hutschiene | Schiebedeckel, separater Hutschienenhalter, Sechskantmuttern, seitliche Lüftung |
-| Beispiel Uno rund | rundes Gehäuse, Deckel als Wanne, Noppen, DC-Buchse und Kippschalter |
-| Beispiel Laser-Front | Front und Deckel aus Acryl (SVG), Füsse, Griff |
+| Example Pi 4 | A simple box, a screwed lid, heat-set inserts |
+| Example Pi 5 and Pico | Connectors to the outside, automatic placement, snap-fit hooks, a round vent in the lid |
+| Example ESP32 hexagon | A polygon, clips instead of screws, a cable gland, a button, an LED, wall tabs |
+| Example Zero DIN rail | A sliding lid, a separate DIN rail bracket, hex nuts, a vent on the side |
+| Example Uno round | A round case, the lid as a tray, pegs, a DC jack and a toggle switch |
+| Example laser front | Front and lid from acrylic (SVG), feet, handle |
 
----
+## Where the module dimensions come from
 
-## Herkunft der Modulmasse
-
-| Modul | Quelle | Geprüft |
+| Module | Source | Checked |
 |---|---|---|
-| Raspberry Pi 5 | [offizielle Zeichnung](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf) | ja |
-| Raspberry Pi Zero 2 W | [offizielle Zeichnung](https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf) | ja |
-| Raspberry Pi 4B | [offizielle Zeichnung](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf) | nein (Lochbild gleich wie Pi 5, Anschlüsse bitte nachmessen) |
-| Raspberry Pi 3B | [offizielle Zeichnung](https://datasheets.raspberrypi.com/rpi3/raspberry-pi-3-b-mechanical-drawing.pdf) | nein (Lochbild gleich wie Pi 5, Anschlüsse bitte nachmessen) |
-| Raspberry Pi Pico | [Datenblatt](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) | nein |
-| Arduino Uno R3 | [docs.arduino.cc](https://docs.arduino.cc/hardware/uno-rev3) | nein |
-| Arduino Nano | [docs.arduino.cc](https://docs.arduino.cc/hardware/nano) | nein |
-| ESP32 DevKitC V4 | [Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) | nein |
+| Raspberry Pi 5 | [official drawing](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf) | yes |
+| Raspberry Pi Zero 2 W | [official drawing](https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf) | yes |
+| Raspberry Pi 4B | [official drawing](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf) | no (same hole pattern as Pi 5, measure the connectors) |
+| Raspberry Pi 3B | [official drawing](https://datasheets.raspberrypi.com/rpi3/raspberry-pi-3-b-mechanical-drawing.pdf) | no (same hole pattern as Pi 5, measure the connectors) |
+| Raspberry Pi Pico | [datasheet](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) | no |
+| Arduino Uno R3 | [docs.arduino.cc](https://docs.arduino.cc/hardware/uno-rev3) | no |
+| Arduino Nano | [docs.arduino.cc](https://docs.arduino.cc/hardware/nano) | no |
+| ESP32 DevKitC V4 | [Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) | no |
 
-„Geprüft“ heisst: Die Werte wurden mit dem Text der offiziellen Zeichnung verglichen.
-Bei den anderen bitte vor dem ersten Druck am echten Board nachmessen (das Programm zeigt dazu
-einen Hinweis). Korrekturen und neue Module sind als Beitrag auf GitHub willkommen
-(Ordner `src/enclosure_gen/data/library`, Eintrag in `index.yaml`).
+Checked means that the values match the text of the official drawing. For the other modules, measure the real board before the first print. The program shows a hint for this. Corrections and new modules are welcome as a contribution on GitHub (folder `src/enclosure_gen/data/library`, entry in `index.yaml`).
 
----
-
-## Für Entwickler
+## For developers
 
 ```
-uv sync                 # Umgebung einrichten
-uv run pytest           # alle Tests (Geometrie, Prüfungen, Bibliothek, Oberfläche)
+uv sync                 # set up the environment
+uv run pytest           # all tests (geometry, checks, library, interface)
 uv run enclosure-generator
-powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1   # Windows-Version bauen
+powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1   # build the Windows version
 ```
 
-Technik: Python 3.12, [build123d](https://github.com/gumyr/build123d) (OpenCascade) für die
-Volumenkörper und STEP, [NiceGUI](https://nicegui.io) für die Oberfläche, trimesh für die Prüfungen.
-Neue Version veröffentlichen: `.exe` mit dem Build-Skript bauen, dann auf GitHub ein Release
-`vX.Y` mit `Gehaeuse-Generator.exe` anlegen. Die Tests laufen bei jedem Hochladen automatisch.
+The program uses Python 3.12, [build123d](https://github.com/gumyr/build123d) (OpenCascade) for the solids and STEP, [NiceGUI](https://nicegui.io) for the interface and trimesh for the checks. To publish a new version, build the `.exe` with the build script. Then create a release `vX.Y` on GitHub with `Gehaeuse-Generator.exe`. The tests run automatically at every upload.
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `model.py` | Projektdaten (wird als YAML gespeichert) |
-| `shapes.py`, `layout.py` | Gehäuseform, Grösse, Lage der Module, automatische Platzierung |
-| `enclosure.py` | Unterteil, Deckelarten, Domes, Klemmen |
-| `features.py` | Ausschnitte, Anschluss-Ausschnitte, Lüftung |
-| `accessories.py` | Wandlaschen, Hutschienenhalter |
-| `checks.py` | Prüfungen vor dem Export |
-| `laser.py` | Platten für den Lasercutter, SVG-Export |
-| `addons.py` | Füsse, Magnete, Stativgewinde, Griff |
-| `photo.py` | Masse aus einem Foto (OpenCV) |
-| `library.py` | Modulbibliothek, Import, Online-Bibliothek |
-| `app.py` | Oberfläche |
-| `locales/*.yaml` | Texte; neue Sprache = Datei kopieren und übersetzen |
+| `model.py` | Project data (saved as YAML) |
+| `shapes.py`, `layout.py` | Case shape, size, position of the modules, automatic placement |
+| `enclosure.py` | Bottom, lid types, domes, clips |
+| `features.py` | Cutouts, connector cutouts, vents |
+| `accessories.py` | Wall tabs, DIN rail bracket |
+| `checks.py` | Checks before export |
+| `laser.py` | Panels for the laser cutter, SVG export |
+| `addons.py` | Feet, magnets, tripod thread, handle |
+| `photo.py` | Dimensions from a photo (OpenCV) |
+| `library.py` | Module library, import, online library |
+| `app.py` | Interface |
+| `locales/*.yaml` | Texts. To add a language, copy a file and translate it. |
 
-Wie die Funktionen von Version 1.1 aufgebaut sind (Foto, Laser, Anbauteile):
-siehe [docs/Version-2.md](docs/Version-2.md).
+The file [docs/Version-2.md](docs/Version-2.md) describes how the functions of version 1.1 work (photo, laser, accessories).
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

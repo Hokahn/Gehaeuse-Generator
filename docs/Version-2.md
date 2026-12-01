@@ -1,41 +1,32 @@
-# Version 2 – umgesetzt in Release 1.1
+# Version 2: built into release 1.1
 
-Alle drei Teile sind seit Release 1.1 eingebaut. Diese Seite beschreibt, wie sie funktionieren.
+Release 1.1 has all three parts. This page describes how they work.
 
-## 1. Masse aus einem Foto
+## 1. Dimensions from a photo
 
-**Ablauf:** Modul auf Millimeterpapier legen, von oben fotografieren, Foto im Programm öffnen.
+Process: put the module on millimetre paper, take a photo from above, open the photo in the program.
 
-1. Blatt finden (grösstes helles Viereck) und Perspektive korrigieren (`cv2.getPerspectiveTransform`).
-2. Raster erkennen: Rasterlinien hervorheben, Autokorrelation liefert den Grundabstand,
-   ein Fourier-Peak verfeinert ihn auf Bruchteile eines Pixels – getrennt in X und Y.
-   Die Rasterweite (1/2/5/10 mm) wird aus der plausiblen Blattgrösse bestimmt oder von Hand gewählt.
-3. Umriss des Moduls finden (Hintergrund = Raster entfernen, grösste Kontur, minimales Rechteck).
-4. Löcher finden (Kreiserkennung innerhalb des Umrisses).
-5. **Kontrolle:** Die erkannten Werte werden über dem Foto eingezeichnet. Du korrigierst sie in der
-   Oberfläche, bevor sie übernommen werden.
+1. Find the sheet (the largest light quadrilateral) and correct the perspective (`cv2.getPerspectiveTransform`).
+2. Detect the grid. Grid lines are enhanced, and autocorrelation gives the base spacing. A Fourier peak refines it to fractions of a pixel, separately in X and Y. The grid size (1, 2, 5 or 10 mm) comes from the plausible size of the sheet, or you choose it by hand.
+3. Find the outline of the module (remove the grid as background, take the largest contour, fit the minimum rectangle).
+4. Find the holes (circle detection inside the outline).
+5. Check: the program draws the detected values over the photo. You correct them in the interface before you accept them.
 
-**Umsetzung:** `photo.py`, Ergebnis ist ein normales `ModuleDef` mit `origin: photo`.
-Die Höhe muss von Hand eingegeben werden (ein Foto von oben zeigt sie nicht).
-Getestet mit künstlichen Fotos (Perspektive, Drehung): Genauigkeit etwa ±1 mm.
+Implementation: `photo.py`. The result is a normal `ModuleDef` with `origin: photo`. You enter the height by hand, because a photo from above doesn't show it. The tests used artificial photos (perspective, rotation). The accuracy is about plus or minus 1 mm.
 
-## 2. SVG für den Lasercutter
+## 2. SVG for the laser cutter
 
-Front- und Deckelplatten aus Acryl oder Holz statt gedruckt.
+Front and lid panels from acrylic or wood instead of printed parts.
 
-* Jede Wand und der Deckel sind schon eine flache Fläche mit Ausschnitten (`features.face_plane`).
-* Export: Fläche als 2D-Skizze (Umriss + Ausschnitte + Bohrungen) → `build123d.ExportSVG`.
-* Einstellung pro Fläche im Register „Laser“: Material, Dicke, Schnittbreite, Rahmenbreite.
-  Die gedruckte Wand wird zum Rahmen; die Platte sitzt innen dahinter und wird von Rippen
-  (Boden, Seiten) und vom Deckel gehalten. Ein Deckel aus Platte ersetzt den gedruckten Deckel.
-* Laser-Spaltbreite (Kerf) als Einstellung, damit Masse stimmen.
+* Every wall and the lid is already a flat surface with cutouts (`features.face_plane`).
+* Export: the surface becomes a 2D sketch (outline, cutouts and holes) and `build123d.ExportSVG` writes it.
+* The Laser tab holds the setting for each surface: material, thickness, kerf and frame width. The printed wall becomes a frame. The panel sits inside behind it. Ribs (floor, sides) and the lid hold the panel. A lid panel replaces the printed lid.
+* The laser kerf is a setting, so the dimensions are right.
 
-## 3. Anbauteile
+## 3. Accessories
 
-Griffe, Füsse, Halterungen.
+Handles, feet, brackets.
 
-* Gleiches System wie Wandlaschen und Hutschienenhalter (`accessories.py`): jedes Anbauteil ist
-  entweder „angeformt“ oder „separates Teil, angeschraubt“.
-* Umgesetzt (`addons.py`): gedruckte Füsse, Mulden für Gummifüsse, Magnettaschen,
-  Stativgewinde 1/4" (Mutter einkleben), Bügelgriff (separates Teil, M3 in Einschmelzmuttern).
-* Später denkbar: Kabelhalter, Zugentlastung, Wandhaken.
+* The system is the same as for wall tabs and the DIN rail bracket (`accessories.py`). Each accessory is either moulded on or a separate part that you screw on.
+* Done (`addons.py`): printed feet, recesses for rubber feet, magnet pockets, tripod thread 1/4 inch (glue the nut in) and a bow handle (a separate part, M3 screws into heat-set inserts).
+* Possible later: cable holders, strain relief, wall hooks.
