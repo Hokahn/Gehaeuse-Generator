@@ -1,0 +1,13 @@
+{
+  "iconColor": "#14606b",
+  "name": "Gehäuse-Generator",
+  "file": "Gehaeuse-Generator",
+  "package": "io.github.hokahn.gehaeusegenerator",
+  "version": "1.2",
+  "versionCode": 1,
+  "port": 8770,
+  "requirements": "android/requirements.txt",
+  "sources": {"src/enclosure_gen": "enclosure_gen", "android/start.py": "start.py"},
+  "cmd": ["start.py"],
+  "debs": ["libexpat1", "libgl1", "libglx0", "libglvnd0", "libx11-6", "libxcb1", "libxau6", "libxdmcp6", "libbsd0", "libmd0"]
+}

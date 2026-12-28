@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import socket
 import tempfile
 import time
@@ -29,6 +30,7 @@ app.add_static_files("/preview", str(PREVIEW_DIR))
 
 PART_COLORS = {"Unterteil": "#5b8fd6", "Deckel": "#9fb8e0", "Wandhalter": "#d6a35b", "Hutschienenhalter": "#d6a35b"}
 MODULE_COLOR = "#3aa655"
+ANDROID = os.environ.get("ENCLOSURE_ANDROID") == "1"  # set by android/start.py
 SIDES = ["-y", "+y", "-x", "+x", "top"]
 RECT_FACES = ["front", "back", "left", "right", "lid", "floor"]
 ROUND_FACES = ["wall", "lid", "floor"]
@@ -63,12 +65,26 @@ def changed(*_) -> None:
     (see ``is_outdated``), because fields also fire when they are redrawn."""
 
 
+# phones: preview on top, settings below, one column
+PHONE_CSS = """
+@media (max-width: 700px) {
+  .q-splitter { display: flex !important; flex-direction: column-reverse !important; height: auto !important; }
+  .q-splitter__panel { width: 100% !important; height: auto !important; }
+  .q-splitter__separator { display: none; }
+  .nicegui-scene { height: 55vh !important; }
+  .q-dialog .q-card { max-width: 95vw; }
+  .q-header .w-56 { width: 100%; }
+}
+"""
+
+
 @ui.page("/")
 def index() -> None:  # noqa: C901 – one page, many small parts
     dark = S.settings.theme == "dark"
     ui.dark_mode(dark)
     ui.query("body").style(f"background-color: {'#121212' if dark else 'white'}")
     ui.page_title(t("app_title"))
+    ui.add_css(PHONE_CSS)
     p = S.project
 
     # ================================================================== header
@@ -645,6 +661,9 @@ def photo_dialog() -> None:
                            notes=t("photo_height_note"))
             dlg.close()
             module_editor(None, md, "data:image/png;base64," + base64.b64encode(res.overlay_png).decode())
+        if ANDROID:  # capture opens the camera; on a PC it would only be a second file dialog
+            ui.upload(label=t("photo_camera"), auto_upload=True, on_upload=on_up) \
+                .props('accept="image/*" capture=environment')
         ui.upload(label=t("photo_upload"), auto_upload=True, on_upload=on_up).props('accept="image/*"')
     dlg.open()
 
@@ -705,6 +724,9 @@ def settings_panel() -> None:
 
 def open_folder(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
+    if ANDROID:  # app files are private on Android: hand the folder over as a download
+        ui.download.file(shutil.make_archive(str(Path(tempfile.gettempdir()) / path.name), "zip", path))
+        return
     try:
         os.startfile(str(path))      # Windows
     except Exception:
@@ -876,7 +898,7 @@ async def export() -> None:
     with ui.dialog() as dlg, ui.card():
         ui.label(t("exported", path=out))
         with ui.row():
-            ui.button(t("open_folder"), icon="folder", on_click=lambda: (open_folder(out), dlg.close()))
+            ui.button(t("save_zip" if ANDROID else "open_folder"), icon="folder", on_click=lambda: (open_folder(out), dlg.close()))
             ui.button("OK", on_click=dlg.close).props("flat")
     dlg.open()
 

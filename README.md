@@ -26,6 +26,19 @@ You can make the walls or the lid from acrylic or plywood. The program exports o
 
 ![The Laser tab: a front wall and a lid in 3 mm acrylic, shown in the 3D preview](docs/img/laser-panels.jpg)
 
+## Android
+
+![The Android app: the 3D preview and the photo dialog](docs/img/android.jpg)
+
+1. Download the `arm64.apk` file from the [latest release](../../releases/latest) on your phone.
+2. Open it and allow the installation. Android may warn that the app was built for an older version.
+3. The first start takes a few minutes. The app unpacks a small Linux system.
+4. Downloaded files are in the Downloads folder of the phone.
+
+The app runs on the phone itself. It needs no PC. You can photograph a board on millimetre paper with the camera of the phone. The app measures it.
+
+Build it yourself with `python android/build.py`. You need the Android SDK, a JDK and uv. The APK contains [PRoot](https://github.com/termux/proot) (GPL 2.0), talloc (LGPL 3.0), Python and an Ubuntu base system.
+
 ## Download and install (Windows)
 
 1. Open [Releases](../../releases/latest) and download `Gehaeuse-Generator.exe`.
@@ -36,6 +49,14 @@ You can make the walls or the lid from acrylic or plywood. The program exports o
 To run it from source, download the ZIP (or clone the repository) and double-click `Start.bat`. On the first start, the script installs uv, Python and all packages. This takes a few minutes. The program needs Python 3.11 or 3.12, and uv fetches it for you.
 
 The program runs only on your PC (address `127.0.0.1`) and sends no data away. Only the button Load online library downloads module data from GitHub.
+
+## Download and install (Android)
+
+1. Open [Releases](../../releases/latest) on your phone and download `Gehaeuse-Generator-1.2-arm64.apk`.
+2. Open the file and allow the installation. Android may warn that the app was built for an older version.
+3. The first start unpacks the program. This takes a few minutes and needs about 2 GB of free space.
+
+The app computes everything on the phone. It needs Android 10 or newer and a 64 bit ARM processor. Stay in the app during long calculations, because Android can stop apps in the background. Measure from a photo has a Take photo button that opens the camera. Save to Downloads (ZIP) puts your exported files into the Downloads folder.
 
 ## Frequently asked questions
 

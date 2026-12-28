@@ -9,6 +9,18 @@ NiceGUI web app with build123d geometry. Code in `src/enclosure_gen/`, tables an
 3. `powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1`
 4. Release: tag `vX.Y` with `Gehaeuse-Generator.exe`.
 
+## Android app
+
+`android/` holds a WebView shell that runs the unchanged app in a small Linux system (proot, Ubuntu base, standalone Python) on the phone.
+
+- Build: `py -3 android/build.py arm64 x86_64` (x86_64 is for the emulator). Needs the Android SDK, a JDK and uv. APKs land in `android/out/`.
+- `Main.java` and `build.py` are shared with the gelandeformer repository. Keep both copies identical.
+- App settings are in `android/app.json`. Raise `version` and `versionCode` for each release.
+- Refresh the pinned packages after a `uv.lock` change: `uv export --no-dev --no-hashes --no-emit-project --no-header --no-annotate > android/requirements.txt`
+- The signing key is in `Documents/App-Schluessel`, outside the repository. Updates need the same key.
+- `android/start.py` sets `ENCLOSURE_ANDROID=1`. It adds the camera button and turns Open folder into a ZIP download.
+- proot (GPL 2) comes from the Termux packages. Its source is at https://github.com/termux/proot
+
 More detail on the version 1.1 features: `docs/Version-2.md`.
 
 ## Open

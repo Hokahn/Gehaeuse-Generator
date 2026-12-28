@@ -257,6 +257,8 @@ photo_hint: "Put the module flat on graph paper and take a photo from above. The
 photo_grid: Grid spacing
 photo_grid_auto: Detect automatically
 photo_upload: Choose photo
+photo_camera: Take photo
+save_zip: Save to Downloads (ZIP)
 photo_module: Module from photo
 photo_source: "Measured from photo (grid {grid} mm)"
 photo_height_note: "A photo from above cannot measure the height – please enter it by hand."

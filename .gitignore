@@ -8,3 +8,5 @@ dist/
 Ausgabe/
 *.egg-info/
 .claude/
+android/.cache/
+android/out/

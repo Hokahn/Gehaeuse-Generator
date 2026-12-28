@@ -257,6 +257,8 @@ photo_hint: "Modul flach auf Millimeterpapier legen und von oben fotografieren. 
 photo_grid: Rasterweite
 photo_grid_auto: Automatisch erkennen
 photo_upload: Foto wählen
+photo_camera: Foto aufnehmen
+save_zip: In Downloads speichern (ZIP)
 photo_module: Modul aus Foto
 photo_source: "Aus Foto gemessen (Raster {grid} mm)"
 photo_height_note: "Höhe kann ein Foto von oben nicht messen – bitte von Hand eintragen."

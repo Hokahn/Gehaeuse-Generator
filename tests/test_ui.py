@@ -1,6 +1,7 @@
 """Simulated user in the browser interface (no real browser needed)."""
 import asyncio
 import sys
+import zipfile
 
 from nicegui import ui
 from nicegui.testing import User
@@ -51,3 +52,16 @@ async def test_add_module_and_auto_place(user: User):
     user.find("Automatisch platzieren").click()
     await wait_for(lambda: not S().busy and S().result is not None and
                    len(S().result.modules) == n + 1)
+
+
+async def test_android_hands_folder_over_as_zip(user: User, monkeypatch, tmp_path):
+    """On Android app files are private, so "open folder" must download them."""
+    await user.open("/")
+    app_module = sys.modules["enclosure_gen.app"]
+    sent = []
+    monkeypatch.setattr(app_module, "ANDROID", True)
+    monkeypatch.setattr(app_module.ui.download, "file", sent.append)
+    (tmp_path / "box").mkdir()
+    (tmp_path / "box" / "a.stl").write_text("x")
+    app_module.open_folder(tmp_path / "box")
+    assert zipfile.ZipFile(sent[0]).namelist() == ["a.stl"]
