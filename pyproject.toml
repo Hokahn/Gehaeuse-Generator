@@ -1,6 +1,6 @@
 [project]
 name = "enclosure-generator"
-version = "1.3.0"
+version = "1.4.0"
 description = "Parametric 3D-printable enclosures for maker electronics (STL + STEP)"
 readme = "README.md"
 license = "MIT"

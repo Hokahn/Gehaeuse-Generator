@@ -721,6 +721,7 @@ def settings_panel() -> None:
         ui.input(t("library_url"), value=st.library_url,
                  on_change=lambda ev: (setattr(st, "library_url", ev.value), st.save())).classes("w-full")
         ui.link(t("support"), "https://ko-fi.com/hokahn", new_tab=True).classes("text-xs mt-3")
+        ui.link(t("licences"), "https://github.com/Hokahn/Gehaeuse-Generator/blob/main/docs/licences.md", new_tab=True).classes("text-xs")
 
 
 def open_folder(path: Path) -> None:

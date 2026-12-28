@@ -276,3 +276,4 @@ err_laser_slide_front: Beim Schiebedeckel kann die vordere Wand keine Platte sei
 check_cutout_frame: "{cutout}: liegt teilweise hinter dem Rahmen von {panel} – Rahmen schmaler machen oder Ausschnitt verschieben"
 check_recess_floor: "Mulden für Gummifüsse: Boden ({floor} mm) zu dünn – Boden dicker machen"
 support: Unterstütze mich auf Ko-fi
+licences: Lizenzen
