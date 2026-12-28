@@ -15,6 +15,7 @@ NiceGUI web app with build123d geometry. Code in `src/enclosure_gen/`, tables an
 
 - Build: `py -3 android/build.py arm64 x86_64` (x86_64 is for the emulator). Needs the Android SDK, a JDK and uv. APKs land in `android/out/`.
 - `Main.java` and `build.py` are shared with the gelandeformer repository. Keep both copies identical.
+- The target is Android 16 (API 36). `aab` as extra argument also builds the bundle for Google Play.
 - App settings are in `android/app.json`. Raise `version` and `versionCode` for each release.
 - Refresh the pinned packages after a `uv.lock` change: `uv export --no-dev --no-hashes --no-emit-project --no-header --no-annotate > android/requirements.txt`
 - The signing key is in `Documents/App-Schluessel`, outside the repository. Updates need the same key.
