@@ -275,3 +275,4 @@ err_laser_wall_rect: Wall panels are only available for rectangular enclosures.
 err_laser_slide_front: With a sliding lid the front wall cannot be a panel.
 check_cutout_frame: "{cutout}: partly behind the frame of {panel} – make the frame narrower or move the cutout"
 check_recess_floor: "Rubber feet recesses: floor ({floor} mm) too thin – make the floor thicker"
+support: Support me on Ko-fi

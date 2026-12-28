@@ -720,6 +720,7 @@ def settings_panel() -> None:
         ui.label(t("online_library")).classes("text-bold mt-2")
         ui.input(t("library_url"), value=st.library_url,
                  on_change=lambda ev: (setattr(st, "library_url", ev.value), st.save())).classes("w-full")
+        ui.link(t("support"), "https://ko-fi.com/hokahn", new_tab=True).classes("text-xs mt-3")
 
 
 def open_folder(path: Path) -> None:
