@@ -22,6 +22,8 @@ If you load the online library of boards, the app downloads files from GitHub (r
 
 The Ko-fi and licence links open in your browser.
 
+Countries: GitHub processes the request in the United States and other countries.
+
 ## Contact
 
 Open an issue at <https://github.com/Hokahn/Gehaeuse-Generator/issues>.
