@@ -51,6 +51,6 @@ Raspberry Pi, Arduino und ESP32 sind Marken ihrer Inhaber. Die App steht mit ihn
 - Data safety: the developer collects nothing.
 - App access: everything works without sign-in.
 - Target audience: 18 and over.
-- Signing: choose your own key (export with Google's PEPK tool from `Documents/App-Schluessel`) so the Play version and the GitHub APK can replace each other.
+- Signing: choose your own key (export with Google's PEPK tool from `Documents/Apps/Schluessel/App-Schluessel`) so the Play version and the GitHub APK can replace each other.
 
 A new personal account needs a closed test with 12 testers for 14 days before production.

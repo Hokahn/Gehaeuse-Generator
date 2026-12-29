@@ -18,7 +18,7 @@ NiceGUI web app with build123d geometry. Code in `src/enclosure_gen/`, tables an
 - The target is Android 16 (API 36). `aab` as extra argument also builds the bundle for Google Play.
 - App settings are in `android/app.json`. Raise `version` and `versionCode` for each release.
 - Refresh the pinned packages after a `uv.lock` change: `uv export --no-dev --no-hashes --no-emit-project --no-header --no-annotate > android/requirements.txt`
-- The signing key is in `Documents/App-Schluessel`, outside the repository. Updates need the same key.
+- The signing key is in `Documents/Apps/Schluessel/App-Schluessel`, outside the repository. Updates need the same key.
 - `android/start.py` sets `ENCLOSURE_ANDROID=1`. It adds the camera button and turns Open folder into a ZIP download.
 - proot (GPL 2) comes from the Termux packages. Its source is at https://github.com/termux/proot
 
